@@ -1,0 +1,181 @@
+# 负向用例：只能在 Mock 环境跑（线上环境不校验任何输入，见 README 环境差异说明）
+- id: N-V-001
+  title: 缺少必填字段 title-应返回 422 并点名缺失字段
+  feature: 参数校验
+  story: 写入校验
+  severity: critical
+  env: mock
+  description: 错误信息必须指出缺哪个字段，否则前端无法定位问题，排障成本全压给后端。
+  params:
+    shape: create
+    resource: posts
+    payload: { userId: 1, body: "没有标题的文章" }
+  expect:
+    status: 422
+    schema: error
+    error_contains: title
+    no_leak: true
+
+- id: N-V-002
+  title: 提交空对象-应列出全部必填字段
+  feature: 参数校验
+  story: 写入校验
+  severity: normal
+  env: mock
+  params:
+    shape: create
+    resource: posts
+    payload: {}
+  expect:
+    status: 422
+    schema: error
+    error_contains: ["userId", "title", "body"]
+
+- id: N-V-003
+  title: userId 传字符串-类型错误必须被拒
+  feature: 参数校验
+  story: 类型契约
+  severity: critical
+  env: mock
+  description: '"1" 与 1 的区别是线上事故高发点：若服务端隐式转换，后续按整型比较的逻辑会静默出错。'
+  params:
+    shape: create
+    resource: posts
+    payload: { userId: "1", title: "类型错误", body: "userId 传了字符串" }
+  expect:
+    status: 422
+    error_contains: "userId"
+
+- id: N-V-004
+  title: userId 传 0-违反正整数约束
+  feature: 参数校验
+  story: 边界值
+  severity: normal
+  env: mock
+  params:
+    shape: create
+    resource: posts
+    payload: { userId: 0, title: "非法作者", body: "userId 必须为正整数" }
+  expect:
+    status: 422
+    error_contains: "正整数"
+
+- id: N-V-005
+  title: 引用不存在的作者-外键校验应拦截
+  feature: 参数校验
+  story: 数据一致性
+  severity: critical
+  env: mock
+  description: 脏引用是报表类需求最常见的缺陷来源，创建时必须校验作者存在。
+  params:
+    shape: create
+    resource: posts
+    payload: { userId: 999, title: "幽灵作者", body: "该用户不存在" }
+  expect:
+    status: 422
+    error_contains: "users"
+
+- id: N-V-006
+  title: 契约外字段-默认拒绝而不是静默丢弃
+  feature: 参数校验
+  story: 严格契约
+  severity: minor
+  env: mock
+  description: |
+    与线上 JSONPlaceholder 的差异点：线上会接受任意字段并原样回显。
+    本框架默认采用严格策略，字段改名/拼错时能第一时间暴露，而不是数据静默丢失。
+  params:
+    shape: create
+    resource: posts
+    payload: { userId: 1, title: "带野字段", body: "source 未定义", source: "web" }
+  expect:
+    status: 422
+    error_contains: "source"
+
+- id: N-V-007
+  title: 标题超长-按契约长度上限拦截
+  feature: 参数校验
+  story: 边界值
+  severity: normal
+  env: mock
+  description: title 上限 200，这里给 210 个字符。
+  params:
+    shape: create
+    resource: posts
+    payload:
+      userId: 1
+      title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+      body: "标题超出契约长度"
+  expect:
+    status: 422
+    error_contains: "超长"
+
+- id: N-V-008
+  title: 待办 completed 传字符串-布尔不接受 truthy 混淆
+  feature: 参数校验
+  story: 类型契约
+  severity: normal
+  env: mock
+  params:
+    shape: create
+    resource: todos
+    payload: { userId: 1, title: "状态类型错误", completed: "true" }
+  expect:
+    status: 422
+    error_contains: "completed"
+
+- id: N-M-001
+  title: 评论接口不支持 PUT-应返回 405 而不是 500
+  feature: 异常处理
+  story: 方法与路由
+  severity: normal
+  env: mock
+  params:
+    shape: raw
+    request: { method: PUT, path: "/comments", json: { postId: 1, name: "x", email: "a@b.com", body: "y" } }
+  expect:
+    status: 405
+    schema: error
+    error_contains: "PUT"
+
+- id: N-M-002
+  title: ID 传非数字-路由层直接拒绝
+  feature: 异常处理
+  story: 方法与路由
+  severity: minor
+  env: mock
+  params:
+    shape: raw
+    request: { method: GET, path: "/posts/abc" }
+  expect:
+    status: 404
+    no_leak: true
+
+- id: N-M-003
+  title: 未定义路由-404 且不泄露服务信息
+  feature: 异常处理
+  story: 方法与路由
+  severity: normal
+  env: mock
+  params:
+    shape: raw
+    request: { method: GET, path: "/not-existing-endpoint" }
+  expect:
+    status: 404
+    schema: error
+    no_leak: true
+
+- id: N-M-004
+  title: 删除不存在的资源-404 幂等可判定
+  feature: 异常处理
+  story: 删除
+  severity: normal
+  env: mock
+  description: 删除一个不存在/已删除的 id，必须明确返回 404，否则上层无法区分"删掉了"和"本来就没有"。
+  params:
+    shape: raw
+    request: { method: DELETE, path: "/posts/999999" }
+  expect:
+    status: 404
+    schema: error
+    error_contains: "999999"

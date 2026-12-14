@@ -1,0 +1,121 @@
+# 契约用例：Mock 与线上都能跑（不假设具体条数，只假设结构、类型与关联关系）
+# 这批是线上环境唯一安全的一批：公共接口的数据量会变，但字段契约不应变。
+- id: A-001
+  title: 文章详情契约-字段类型与主键一致
+  feature: 契约回归
+  story: 单资源结构
+  severity: critical
+  params:
+    shape: raw
+    request: { method: GET, path: "/posts/1" }
+  expect:
+    status: 200
+    schema: post
+    fields:
+      - { path: id, equals: 1 }
+      - { path: userId, type: int }
+      - { path: title, type: str }
+      - { path: body, type: str }
+
+- id: A-002
+  title: 用户详情契约-深层对象结构不破
+  feature: 契约回归
+  story: 嵌套结构
+  severity: critical
+  params:
+    shape: raw
+    request: { method: GET, path: "/users/1" }
+  expect:
+    status: 200
+    schema: user
+    fields:
+      - { path: address.geo.lat, exists: true }
+      - { path: company.catchPhrase, type: str }
+      - { path: email, regex: "@" }
+
+- id: A-003
+  title: 待办契约-completed 必须是布尔
+  feature: 契约回归
+  story: 单资源结构
+  severity: critical
+  params:
+    shape: raw
+    request: { method: GET, path: "/todos/1" }
+  expect:
+    status: 200
+    schema: todo
+    fields:
+      - { path: completed, type: bool }
+
+- id: A-004
+  title: 评论列表契约-过滤条件生效且结构统一
+  feature: 契约回归
+  story: 关联结构
+  severity: normal
+  params:
+    shape: raw
+    request: { method: GET, path: "/comments", params: { postId: 1 } }
+  expect:
+    status: 200
+    schema_item: comment
+    count: { min: 1, unique_by: id }
+    fields:
+      - { path: "[*].postId", equals: 1 }
+
+- id: A-005
+  title: 文章列表契约-主键唯一且按 id 递增
+  feature: 契约回归
+  story: 分页与顺序
+  severity: normal
+  params:
+    shape: list
+    resource: posts
+    query: {}
+  expect:
+    status: 200
+    schema_item: post
+    count: { min: 10, unique_by: id, sorted_by: id }
+
+- id: A-006
+  title: 嵌套路由契约-用户名下文章归属正确
+  feature: 契约回归
+  story: 关联结构
+  severity: critical
+  params:
+    shape: raw
+    request: { method: GET, path: "/users/1/posts" }
+  expect:
+    status: 200
+    schema_item: post
+    count: { min: 1 }
+    fields:
+      - { path: "[*].userId", equals: 1 }
+
+- id: A-007
+  title: 未知资源-404 且不泄露内部信息
+  feature: 契约回归
+  story: 异常处理
+  severity: normal
+  params:
+    shape: raw
+    request: { method: GET, path: "/posts/999999" }
+  expect:
+    status: 404
+    no_leak: true
+
+- id: A-008
+  title: 列表接口响应体不得退化为对象
+  feature: 契约回归
+  story: 结构稳定性
+  severity: minor
+  description: |
+    有些后端会把空列表改写成 data 包装对象，前端直接 map 就报错。
+    这里锁死"列表接口返回 JSON 数组"这一契约。
+  params:
+    shape: list
+    resource: users
+    query: {}
+  expect:
+    status: 200
+    schema_item: user
+    count: { min: 1 }

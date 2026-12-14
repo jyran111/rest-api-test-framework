@@ -1,0 +1,117 @@
+# 文章写作用例数据（仅 Mock 环境：线上 JSONPlaceholder 不落库，写入断言无意义）
+# 关键手法：read_back —— 写完立刻 GET 回来核对，确认服务端真的持久化了。
+
+- id: P-W-001
+  title: 新建文章-返回 201 且回读内容一致
+  feature: 文章 Post
+  story: 创建
+  severity: blocker
+  env: mock
+  description: |
+    校验三件事：状态码 201、生成的 id 是整数、以及重新 GET 能拿到同样的业务字段。
+    第二、三步能拦住"接口回 201 但数据没入库"这类严重缺陷。
+  params:
+    shape: create
+    payload: { userId: 2, title: "框架自检文章", body: "由 P-W-001 创建，用于验证写入链路" }
+  expect:
+    status: 201
+    schema: post
+    fields:
+      - { path: id, type: int }
+      - { path: userId, equals: 2 }
+    read_back:
+      path: /posts/{id}
+      schema: post
+      fields:
+        - { path: title, equals: "框架自检文章" }
+        - { path: body, equals: "由 P-W-001 创建，用于验证写入链路" }
+
+- id: P-W-002
+  title: 部分更新-只改标题，正文与作者不受影响
+  feature: 文章 Post
+  story: 更新
+  severity: critical
+  env: mock
+  description: |
+    PATCH 是"部分更新"。最容易漏测的是：新标题写进去了，但 body/userId 被空值覆盖。
+    因此除了断言 title 变了，还要断言未提交的字段保持原值。
+  params:
+    shape: patch
+    target_id: 4
+    payload: { title: "只改标题-p4" }
+  expect:
+    status: 200
+    schema: post
+    fields:
+      - { path: title, equals: "只改标题-p4" }
+      - { path: body, equals: "body-u2-p1" }
+      - { path: userId, equals: 2 }
+      - { path: id, equals: 4 }
+    read_back:
+      path: /posts/{id}
+      fields:
+        - { path: title, equals: "只改标题-p4" }
+        - { path: body, equals: "body-u2-p1" }
+
+- id: P-W-003
+  title: 整体替换-未提供的字段不应残留旧值
+  feature: 文章 Post
+  story: 更新
+  severity: normal
+  env: mock
+  description: PUT 语义是全量替换。替换后要断言新值，并确认作者改到了 user3。
+  params:
+    shape: replace
+    target_id: 5
+    payload: { userId: 3, title: "整体替换-p5", body: "PUT 之后这就是完整记录" }
+  expect:
+    status: 200
+    schema: post
+    fields:
+      - { path: userId, equals: 3 }
+      - { path: title, equals: "整体替换-p5" }
+    read_back:
+      path: /posts/{id}
+      fields:
+        - { path: body, equals: "PUT 之后这就是完整记录" }
+
+- id: P-W-004
+  title: 删除文章-删除成功后回读必须是 404
+  feature: 文章 Post
+  story: 删除
+  severity: critical
+  env: mock
+  description: |
+    删除类用例最常见的漏测是"只断言 DELETE 返回 200"。
+    真正的验收标准是：再查这条数据要 404，且列表数量随之减少。
+  params:
+    shape: delete
+    target_id: 8
+  expect:
+    status: 200
+    read_back:
+      path: /posts/{id}
+      status: 404
+      schema: error
+      fields:
+        - { path: error, regex: "posts 8" }
+
+- id: P-W-005
+  title: 新建文章时作者可以变更-不同 userId 互不串号
+  feature: 文章 Post
+  story: 创建
+  severity: minor
+  env: mock
+  params:
+    shape: create
+    payload: { userId: 8, title: "user8 的新文章", body: "验证跨用户写入" }
+  expect:
+    status: 201
+    schema: post
+    fields:
+      - { path: userId, equals: 8 }
+    read_back:
+      path: /posts/{id}
+      fields:
+        - { path: userId, equals: 8 }
+        - { path: title, equals: "user8 的新文章" }

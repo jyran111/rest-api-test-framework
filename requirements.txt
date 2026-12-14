@@ -1,0 +1,14 @@
+# 精确版本在本地实测后锁定，保证 CI 与本地行为一致（避免"我这边是好的"）。
+# 升级依赖请同步更新此文件并跑一遍全量回归。
+# Python 要求 3.10+；CI 用 3.12，本地实测 venv 为 3.13。
+# 这里只放跑用例需要的依赖；ruff / pytest-cov 在 requirements-dev.txt，镜像不装。
+requests==2.32.3
+pytest==8.3.4
+pytest-xdist==3.6.1
+allure-pytest==2.13.5
+PyYAML==6.0.2
+jsonschema==4.23.0
+jsonpath-ng==1.7.0
+deepdiff==8.0.1
+fastapi==0.115.6
+uvicorn==0.34.0

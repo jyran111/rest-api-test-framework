@@ -1,0 +1,182 @@
+# 可复用工作流：把 allure-results 渲染成报告并发布。
+# 主流水线和演示工作流都调它，避免"每个流水线抄一遍 Java + Allure 安装"。
+#
+# 调用示例见 api-test.yml / demo-failure.yml：
+#   uses: ./.github/workflows/allure-report.yml
+#   with:
+#     title: 合并报告
+#     results_pattern: allure-results-*
+#     publish: ${{ github.ref == 'refs/heads/main' }}
+#   secrets:
+#     repo_token: ${{ secrets.GITHUB_TOKEN }}
+
+name: Allure 报告（可复用）
+
+on:
+  workflow_call:
+    inputs:
+      title:
+        description: 报告标题，同时作为 job 名
+        required: true
+        type: string
+      results_pattern:
+        description: 要合并的 allure-results 工件名通配
+        required: false
+        type: string
+        default: allure-results-*
+      junit_pattern:
+        description: 要合并的 JUnit 工件名通配，留空则跳过概览表
+        required: false
+        type: string
+        default: junit-*
+      environment_note:
+        description: 写进报告环境信息的一行说明（这批结果覆盖了哪些腿/环境）
+        required: false
+        type: string
+        default: ""
+      publish:
+        description: 是否发布到 GitHub Pages（PR 与演示运行应为 false，避免覆盖主线报告）
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      repo_token:
+        description: 用于推送 gh-pages 的 GITHUB_TOKEN
+        required: false
+
+env:
+  PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+
+jobs:
+  allure-report:
+    name: ${{ inputs.title }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # 只为改写 environment.properties，不跑用例
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 下载 Allure 结果
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.results_pattern }}
+          path: report/raw
+          merge-multiple: true
+
+      - name: 下载 JUnit 结果
+        if: inputs.junit_pattern != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.junit_pattern }}
+          path: report/junit
+          merge-multiple: true
+
+      # 历史趋势（重试次数、耗时曲线）来自上一次发布到 gh-pages 的 history/，首次运行没有就从零开始
+      - name: 继承历史趋势
+        run: |
+          if git ls-remote --exit-code origin gh-pages >/dev/null 2>&1; then
+            git fetch --depth=1 origin gh-pages
+            if git ls-tree -r --name-only FETCH_HEAD | grep -q '^history/'; then
+              rm -rf .history && mkdir -p .history
+              git archive FETCH_HEAD history | tar -x -C .history
+              mkdir -p report/raw/history
+              cp .history/history/*.json report/raw/history/ 2>/dev/null || true
+              echo "已继承 history/"
+            else
+              echo "gh-pages 上还没有 history/，本次从空趋势开始"
+            fi
+          else
+            echo "还没有 gh-pages 分支，本次从空趋势开始"
+          fi
+
+      - name: 写报告执行信息
+        env:
+          REPORT_NOTE: ${{ inputs.environment_note }}
+          REPORT_EVENT: ${{ github.event_name }}
+          REPORT_BRANCH: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+
+          sys.path.insert(0, ".")
+          from core.allure_meta import write_environment
+          from core.config_loader import load
+
+          note = os.environ.get("REPORT_NOTE") or "未填写"
+          write_environment(
+              "report/raw",
+              load("mock"),
+              {
+                  "报告说明": note,
+                  "触发方式": os.environ["REPORT_EVENT"],
+                  "分支": os.environ["REPORT_BRANCH"],
+              },
+          )
+          print("environment.properties 已改写")
+          PY
+
+      - name: 准备 Java（Allure CLI 依赖）
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 安装 Allure CLI
+        run: |
+          set -euo pipefail
+          version=2.29.0
+          curl -fsSL "https://github.com/allure-framework/allure2/releases/download/${version}/allure-${version}.tgz" -o /tmp/allure.tgz
+          sudo mkdir -p /opt/allure
+          sudo tar -xzf /tmp/allure.tgz -C /opt/allure --strip-components=1
+          echo "/opt/allure/bin" >> "$GITHUB_PATH"
+          allure --version
+
+      - name: 生成报告
+        run: allure generate report/raw -o report/html --clean
+
+      - name: 执行概览写入 Job Summary
+        if: always() && inputs.junit_pattern != ''
+        run: python scripts/junit_summary.py report/junit/*.xml --title "${{ inputs.title }} · 执行概览"
+
+      - name: 发布到 GitHub Pages
+        if: inputs.publish
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.repo_token }}
+          publish_dir: ./report/html
+          publish_branch: gh-pages
+          commit_message: "docs(report): Allure 报告 ${{ github.sha }}"
+
+      # 不发布时报告仍能拿走：Pages 只留主线，PR/演示下载工件即可
+      - name: 上传报告产物
+        if: ${{ !inputs.publish }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: report/html
+
+      - name: 报告地址
+        run: |
+          {
+            echo "### 📊 ${{ inputs.title }}"
+            echo
+            if [ "${{ inputs.publish }}" = "true" ]; then
+              echo "[在线报告（含历史趋势）]($PAGES_URL)"
+            else
+              echo "本次不发布 Pages：下载工件 **allure-report**，解压后打开 index.html"
+            fi
+            echo
+            echo "原始结果保留在 allure 结果工件里，可 \`allure serve <目录>\` 本地复现。"
+          } >> "$GITHUB_STEP_SUMMARY"

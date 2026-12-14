@@ -1,0 +1,119 @@
+# 文章读查询用例数据（Mock 环境：条数可写死，因为种子数据固定）
+# 断言键说明见 docs/writing_cases.md
+
+- id: P-R-001
+  title: 按作者过滤文章-只返回该作者的 3 篇
+  feature: 文章 Post
+  story: 列表查询
+  severity: critical
+  env: mock
+  description: |
+    userId=1 在种子数据中有 3 篇（id 1/2/3）。
+    同时校验数量、每条记录的 userId、id 唯一性与递增顺序，
+    防止"过滤条件根本没生效，但接口照样返回 200"这类假通过。
+  params:
+    shape: list
+    query: { userId: 1 }
+  expect:
+    status: 200
+    schema_item: post
+    count: { equals: 3, unique_by: id, sorted_by: id }
+    fields:
+      - { path: "[*].userId", equals: 1 }
+      - { path: "[*].title", regex: "^title-u1-" }
+
+- id: P-R-002
+  title: 过滤无文章的用户-返回空数组而非报错
+  feature: 文章 Post
+  story: 列表查询
+  severity: normal
+  env: mock
+  description: user4 没有文章。空结果集必须返回 []，不能是 null、{}或 404——前端要按数组渲染。
+  params:
+    shape: list
+    query: { userId: 4 }
+  expect:
+    status: 200
+    count: { equals: 0 }
+
+- id: P-R-003
+  title: 查询文章详情-业务字段逐个核对
+  feature: 文章 Post
+  story: 详情查询
+  severity: critical
+  env: mock
+  description: id=6 属于 user3，标题正文都要与种子数据一致。只断言 200 等于没测。
+  params:
+    shape: detail
+    target_id: 6
+  expect:
+    status: 200
+    schema: post
+    fields:
+      - { path: id, equals: 6 }
+      - { path: userId, equals: 3 }
+      - { path: title, equals: "title-u3-p1" }
+      - { path: body, equals: "body-u3-p1" }
+
+- id: P-R-004
+  title: 关键字搜索-命中且不含无关数据
+  feature: 文章 Post
+  story: 列表查询
+  severity: normal
+  env: mock
+  params:
+    shape: list
+    query: { q: "title-u3" }
+  expect:
+    status: 200
+    schema_item: post
+    count: { equals: 3 }
+    fields:
+      - { path: "[*].title", regex: "title-u3" }
+
+- id: P-R-005
+  title: 契约外的查询参数被忽略而不是报错
+  feature: 文章 Post
+  story: 兼容性
+  severity: minor
+  env: mock
+  description: |
+    新增字段前的向后兼容基线：带一个接口未定义的 foo 参数，
+    期望正常返回全量 12 篇，而不是 400。若某天开始报 400，说明兼容性被破坏。
+  params:
+    shape: list
+    query: { foo: bar }
+  expect:
+    status: 200
+    count: { equals: 12 }
+
+- id: P-R-006
+  title: 嵌套路由取评论-子资源的父 ID 必须一致
+  feature: 文章 Post
+  story: 关联查询
+  severity: critical
+  env: mock
+  params:
+    shape: raw
+    request: { method: GET, path: "/posts/1/comments" }
+  expect:
+    status: 200
+    schema_item: comment
+    count: { equals: 2 }
+    fields:
+      - { path: "[*].postId", equals: 1 }
+      - { path: "[*].email", regex: "@example\\.com$" }
+
+- id: P-R-007
+  title: 文章不存在时父资源的嵌套路由同样返回 404
+  feature: 文章 Post
+  story: 异常处理
+  severity: normal
+  env: mock
+  params:
+    shape: raw
+    request: { method: GET, path: "/posts/999/comments" }
+  expect:
+    status: 404
+    schema: error
+    error_contains: "posts 999"

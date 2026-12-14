@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/post.schema.json",
+  "title": "Post",
+  "description": "文章。写入与读取共用，服务端生成的 id 同样必填。",
+  "type": "object",
+  "required": ["id", "userId", "title", "body"],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "userId": { "type": "integer", "minimum": 1, "description": "作者 ID，必须能在 /users 中找到" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "body": { "type": "string", "minLength": 1 }
+  }
+}

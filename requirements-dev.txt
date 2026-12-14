@@ -1,0 +1,6 @@
+# 本地与 CI 用的质量工具，不装进镜像（Dockerfile 只装 requirements.txt，控制体积）。
+# 用法：pip install -r requirements-dev.txt
+-r requirements.txt
+
+ruff==0.8.6
+pytest-cov==6.0.0

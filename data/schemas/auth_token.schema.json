@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/auth_token.schema.json",
+  "title": "AuthTokenResponse",
+  "description": "登录签发 Token 的响应契约。",
+  "type": "object",
+  "required": ["access_token", "token_type", "expires_in", "user"],
+  "properties": {
+    "access_token": { "type": "string", "minLength": 8 },
+    "token_type": { "const": "Bearer" },
+    "expires_in": { "type": "integer", "minimum": 0 },
+    "user": {
+      "type": "object",
+      "required": ["username", "role", "userId"],
+      "properties": {
+        "username": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["user", "admin"] },
+        "userId": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

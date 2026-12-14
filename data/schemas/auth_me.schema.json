@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/auth_me.schema.json",
+  "title": "AuthMeResponse",
+  "description": "当前已登录用户身份契约。",
+  "type": "object",
+  "required": ["username", "role", "userId"],
+  "properties": {
+    "username": { "type": "string", "minLength": 1 },
+    "role": { "enum": ["user", "admin"] },
+    "userId": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

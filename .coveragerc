@@ -1,0 +1,14 @@
+# 覆盖率口径：只统计框架四层，用例层与 conftest 是"调用方"，不计入分母。
+# 用法：pytest -q --cov          （CI 门禁腿就是这么跑的）
+#       coverage report -m        （看具体缺哪几行）
+
+[run]
+source = core,apis,flows,mocks
+
+[report]
+# 只有 0 条可执行语句的包初始化文件不用占一行版面
+skip_empty = true
+show_missing = true
+exclude_lines =
+    pragma: no cover
+    if TYPE_CHECKING:

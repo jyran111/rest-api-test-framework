@@ -1,0 +1,41 @@
+# 多环境配置。
+# 选环境优先级：pytest --env > 环境变量 TEST_ENV > 下面的 current。
+#
+# 为什么要有 mock：JSONPlaceholder 线上环境只读（POST 会返回 201，但数据不落库，
+# 再 GET 就 404），写入类用例无法在线上验证。mock 环境提供完整可持久化的假服务，
+# 让 CI 结果只反映代码质量，不依赖外网可用性。
+
+current: mock
+
+defaults:
+  timeout: 10
+  retries: 2
+  backoff_factor: 0.3
+  validate_schema: true
+  #: 单次响应的体积上限，用来兜住"接口把全表倒给前端"这类性能隐患
+  max_response_bytes: 524288
+
+environments:
+  mock:
+    description: 本地 Mock Server，数据可写、可复位，CI 默认环境
+    base_url: http://127.0.0.1:8765
+    start_local_mock: true
+    manage_state: true
+    admin_token_env: null
+    max_elapsed_ms: 1500
+
+  online:
+    description: JSONPlaceholder 官方公共接口，用于契约与只读回归
+    base_url: https://jsonplaceholder.typicode.com
+    start_local_mock: false
+    manage_state: false
+    admin_token_env: JP_ADMIN_TOKEN
+    max_elapsed_ms: 8000
+
+  staging:
+    description: 示例：真实项目的预发环境，照抄这段即可接入
+    base_url: https://staging.example.com
+    start_local_mock: false
+    manage_state: true
+    admin_token_env: STAGING_ADMIN_TOKEN
+    max_elapsed_ms: 5000

@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/comment.schema.json",
+  "title": "Comment",
+  "type": "object",
+  "required": ["postId", "id", "name", "email", "body"],
+  "additionalProperties": true,
+  "properties": {
+    "postId": { "type": "integer", "minimum": 1 },
+    "id": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+    "body": { "type": "string", "minLength": 1 }
+  }
+}

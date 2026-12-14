@@ -1,0 +1,25 @@
+# 代码静态检查配置：CI 的 static-check job 跑 `ruff check .`。
+# 规则集偏保守——只挑真会咬人的（未用导入、排序、可疑默认参数、过时写法、明显冗余），
+# 不追求"零告警的洁癖"，追求"新加代码不会悄悄变脏"。
+#
+# 有意不启用 `ruff format`：本项目的换行是按可读性手工排的，
+# 格式化器会把 `assert x == y, (长消息)` 拆成 `assert (\n x == y\n ), 长消息`，
+# 把断言文案从主角挤成配角；因此只上 lint 门禁，格式交给人判断。
+
+line-length = 120
+target-version = "py310"
+extend-exclude = [".venv", "report", "__pycache__"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF", "SIM", "RET"]
+ignore = [
+    "E501",   # 中文注释与断言文案天然偏长，换行由人判断而不是由列数判断
+    "RUF001", # 中文全角标点（，：）被当成 ambiguous unicode，本项目故意用中文标点
+    "RUF002",
+    "RUF003",
+    "B008",   # pytest fixture 参数默认值写法
+]
+
+[lint.isort]
+known-first-party = ["apis", "config", "core", "data", "flows", "mocks", "tests"]
+

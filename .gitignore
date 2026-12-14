@@ -1,0 +1,26 @@
+# 环境
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 测试产物
+report/
+allure-results/
+allure-report/
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# 本地凭据：框架只从环境变量读 token，任何 .env 都不该进仓库
+.env
+.env.*
+
+# 系统
+.DS_Store
+Thumbs.db

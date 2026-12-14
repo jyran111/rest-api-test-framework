@@ -1,0 +1,126 @@
+# 待办 Todo：状态字段 completed 是典型业务断言点
+- id: T-R-001
+  title: 按用户与完成状态双条件过滤
+  feature: 待办 Todo
+  story: 列表查询
+  severity: critical
+  env: mock
+  description: user2 有 todo-02(未完成) 与 todo-12(已完成)，completed=true 只应命中 1 条。
+  params:
+    shape: list
+    query: { userId: 2, completed: true }
+  expect:
+    status: 200
+    schema_item: todo
+    count: { equals: 1 }
+    fields:
+      - { path: "[0].title", equals: "todo-12" }
+      - { path: "[0].completed", equals: true }
+      - { path: "[*].userId", equals: 2 }
+
+- id: T-R-002
+  title: 全量已完成待办数量正确
+  feature: 待办 Todo
+  story: 统计
+  severity: normal
+  env: mock
+  params:
+    shape: list
+    query: { completed: true }
+  expect:
+    status: 200
+    count: { equals: 6, unique_by: id }
+    fields:
+      - { path: "[*].completed", equals: true }
+
+- id: T-R-003
+  title: 用户不存在时嵌套待办返回 404
+  feature: 待办 Todo
+  story: 异常处理
+  severity: normal
+  env: mock
+  params:
+    shape: raw
+    request: { method: GET, path: "/users/99/todos" }
+  expect:
+    status: 404
+    schema: error
+    fields:
+      - { path: error, regex: "users 99" }
+
+- id: T-W-001
+  title: 新建待办-completed 默认值必须是布尔而不是 null
+  feature: 待办 Todo
+  story: 创建
+  severity: critical
+  env: mock
+  description: completed 传 false 时最容易出现的缺陷是被服务端当成"未提供"而落库为 null，前端 if 判断直接翻车。
+  params:
+    shape: create
+    payload: { userId: 3, title: "验证默认完成态", completed: false }
+  expect:
+    status: 201
+    schema: todo
+    fields:
+      - { path: completed, type: bool }
+      - { path: completed, equals: false }
+    read_back:
+      path: /todos/{id}
+      fields:
+        - { path: completed, equals: false }
+        - { path: title, equals: "验证默认完成态" }
+
+- id: T-W-002
+  title: 标记完成后状态真实流转
+  feature: 待办 Todo
+  story: 状态流转
+  severity: blocker
+  env: mock
+  description: todo-01 初始未完成，PATCH 后必须变成 true，且 title 不被覆盖。
+  params:
+    shape: patch
+    target_id: 1
+    payload: { completed: true }
+  expect:
+    status: 200
+    schema: todo
+    fields:
+      - { path: completed, equals: true }
+      - { path: title, equals: "todo-01" }
+    read_back:
+      path: /todos/{id}
+      fields:
+        - { path: completed, equals: true }
+
+- id: T-W-003
+  title: 改标题不应影响完成状态
+  feature: 待办 Todo
+  story: 状态流转
+  severity: normal
+  env: mock
+  description: 与 T-W-002 相反方向：只改 title，completed=false 必须保持。
+  params:
+    shape: patch
+    target_id: 2
+    payload: { title: "改名不改状态" }
+  expect:
+    status: 200
+    fields:
+      - { path: completed, equals: false }
+      - { path: title, equals: "改名不改状态" }
+      - { path: userId, equals: 2 }
+
+- id: T-W-004
+  title: 删除待办后回读 404
+  feature: 待办 Todo
+  story: 删除
+  severity: normal
+  env: mock
+  params:
+    shape: delete
+    target_id: 13
+  expect:
+    status: 200
+    read_back:
+      path: /todos/{id}
+      status: 404

@@ -1,0 +1,208 @@
+# 接口自动化主流水线：静态自检 → 矩阵执行 → Allure 报告发布。
+#
+# 三条腿的分工：
+#   mock-linux    全量用例 + 并发，门禁（红了就挡住合并）；Mock 在本机起，不依赖外网
+#   mock-windows  同一套用例换平台跑，抓 Windows 特有坑（编码、端口、路径）
+#   online        只跑只读契约，验证"框架对着真接口也成立"；外网抖动不阻塞合并
+#
+# 报告发布到 GitHub Pages 的 gh-pages 分支（仅 main），Pages 地址形如
+# https://<用户名>.github.io/<仓库名>/；PR 上只留产物，不覆盖主线报告。
+#
+# 需要的仓库设置（都不需要长期有效的个人 token）：
+#   Settings → Pages → Build and deployment → Source: GitHub Actions（用 peaceiris 时可留 None，分支会自动创建）
+#   Settings → Actions → General → Workflow permissions: Read and write（或在本文件 permissions 里声明，已声明）
+#   可选 secret：JP_ADMIN_TOKEN，只在 online 腿注入，配置文件里不出现任何凭据
+
+name: API 接口自动化
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      keep_report:
+        description: "运行后保留 allure-results 产物（默认 7 天自动清理）"
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    # UTC 18:00 = 北京时间次日 02:00，夜间全量体检并累积报告趋势
+    # （公开仓库的 GitHub 托管 runner 不计分钟数；私有仓库若嫌 Windows 腿贵，去掉那条 include 即可）
+    - cron: "0 18 * * *"
+
+# 同一个分支上排队的新 run 取消旧的，PR 上尤其省机器
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+  LOG_LEVEL: INFO
+
+jobs:
+  static-check:
+    name: 静态自检（离线、秒级）
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install -r requirements-dev.txt
+
+      # 数据与代码的静态问题都在这一步拦下：先 lint（秒级），再跑离线自检脚本
+      - name: 代码静态检查
+        run: ruff check .
+
+      # 用例数据写错、schema 引用缺失、断言键拼错，都在这一步拦下，不用等用例跑完
+      - name: 运行框架自检
+        run: python scripts/check.py --summary
+
+  test:
+    name: 用例执行 · ${{ matrix.slug }}
+    needs: static-check
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      # 一条腿红不该掩盖另一条腿的结果；报告要完整
+      fail-fast: false
+      matrix:
+        include:
+          - slug: mock-linux
+            name: Mock 全量（门禁）
+            os: ubuntu-latest
+            env: mock
+            # -n auto + --dist loadscope：按类分片，同一业务模块落在同一个 worker，
+            # 每个 worker 独占一个 Mock 端口，并发不会互相清数据
+            args: -n auto --dist loadscope
+            critical: true
+          - slug: mock-windows
+            name: Mock 全量（Windows）
+            os: windows-latest
+            env: mock
+            args: -n 2 --dist loadscope
+            critical: false
+          - slug: online
+            name: 线上只读契约
+            os: ubuntu-latest
+            env: online
+            # 线上是只读快照，写入类用例靠 YAML 的 env: mock 自动跳过
+            args: -q tests/test_06_contract.py tests/test_07_data_quality.py
+            critical: false
+
+    env:
+      TEST_ENV: ${{ matrix.env }}
+      # 单用例请求预算护栏：防止用例里混进失控循环把 CI 拖死（门禁腿开，方便发现回归）
+      MAX_HTTP_REQUESTS: ${{ matrix.critical && '40' || '' }}
+      # 凭据只从 secrets 注入；仓库里没有 token 时该值为空，online 只读用例也不需要它
+      JP_ADMIN_TOKEN: ${{ secrets.JP_ADMIN_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        # 门禁腿多装 ruff/pytest-cov：静态检查与覆盖率只在这一条腿做，其余腿保持最小依赖
+        run: pip install -r ${{ matrix.critical && 'requirements-dev.txt' || 'requirements.txt' }}
+
+      - name: 执行用例（${{ matrix.name }}）
+        id: pytest
+        shell: bash
+        # 非门禁腿允许红：外网 5xx、上游数据变更都可能与框架无关
+        continue-on-error: ${{ !matrix.critical }}
+        run: |
+          python -m pytest -q ${{ matrix.args }} \
+            ${{ matrix.critical && '--cov --cov-report=xml:report/coverage.xml' || '' }} \
+            --alluredir=report/allure-results-${{ matrix.slug }} \
+            --junitxml=report/junit-${{ matrix.slug }}.xml
+
+      - name: 覆盖率写入 Job Summary
+        if: matrix.critical && always()
+        shell: bash
+        run: |
+          # 用例在收集阶段就崩时没有 .coverage 数据，这里只报"没有数据"，不让摘要步骤二次造假信号
+          if total=$(python -m coverage report --format=total 2>/dev/null); then
+            summary="总计 **${total}%**，分层明细见 coverage-${{ matrix.slug }} 工件里的 coverage.xml"
+          else
+            summary="没有覆盖率数据——用例大概率在收集阶段就失败了"
+          fi
+          {
+            echo "### 框架内核覆盖率（core / apis / flows / mocks）"
+            echo
+            echo "$summary"
+          } >> "$GITHUB_STEP_SUMMARY"
+          python -m coverage report || true
+
+      - name: 上传覆盖率数据
+        if: matrix.critical && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.slug }}
+          path: report/coverage.xml
+          retention-days: ${{ inputs.keep_report && 30 || 7 }}
+          if-no-files-found: warn
+
+      - name: 写入 Job Summary
+        if: always()
+        shell: bash
+        run: python scripts/junit_summary.py report/junit-${{ matrix.slug }}.xml --title "${{ matrix.name }}"
+
+      - name: 上传 Allure 结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.slug }}
+          path: report/allure-results-${{ matrix.slug }}
+          retention-days: ${{ inputs.keep_report && 30 || 7 }}
+          if-no-files-found: warn
+
+      - name: 上传 JUnit 结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-${{ matrix.slug }}
+          path: report/junit-${{ matrix.slug }}.xml
+          retention-days: ${{ inputs.keep_report && 30 || 7 }}
+          if-no-files-found: warn
+
+      # 要接钉钉/企微机器人时替换这一步即可：地址与密钥都放 secrets，不写进仓库
+      - name: 门禁失败提醒
+        if: failure() && matrix.critical
+        run: |
+          echo "::error::${{ matrix.name }} 未通过：先看本 job 的 Job Summary 失败明细，再下载 allure-results-${{ matrix.slug }} 工件用 allure serve 复现"
+
+  report:
+    name: Allure 报告
+    needs: test
+    # 测试腿红了更要出报告，这是排查入口；静态自检就拦下时没有结果可渲染，跳过
+    if: always() && needs.test.result != 'skipped'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/allure-report.yml
+    with:
+      title: 合并报告（矩阵全量）
+      results_pattern: allure-results-*
+      junit_pattern: junit-*
+      environment_note: mock 门禁(Linux/Windows) + online 只读契约
+      publish: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    secrets:
+      repo_token: ${{ secrets.GITHUB_TOKEN }}

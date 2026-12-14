@@ -1,0 +1,115 @@
+# 用户 User：嵌套路由 + 结构较深的对象（address/company）
+- id: U-R-001
+  title: 用户列表-数量与主键唯一性
+  feature: 用户 User
+  story: 列表查询
+  severity: critical
+  env: mock
+  params:
+    shape: list
+    query: {}
+  expect:
+    status: 200
+    schema_item: user
+    count: { equals: 10, unique_by: id, sorted_by: id }
+    fields:
+      - { path: "[*].email", regex: "@example\\.com$" }
+      - { path: "[*].username", regex: "^user\\d{2}$" }
+
+- id: U-R-002
+  title: 用户详情-嵌套对象字段取值正确
+  feature: 用户 User
+  story: 详情查询
+  severity: critical
+  env: mock
+  description: 深层字段（address.street / company.name）是 JSONPath 断言的价值所在，只断言 200 完全发现不了嵌套结构错位。
+  params:
+    shape: detail
+    target_id: 3
+  expect:
+    status: 200
+    schema: user
+    fields:
+      - { path: username, equals: "user03" }
+      - { path: address.city, equals: "上海" }
+      - { path: address.street, regex: "user03" }
+      - { path: company.name, equals: "user03 有限公司" }
+      - { path: website, equals: "user03.example.com" }
+
+- id: U-R-003
+  title: 用户名下文章-嵌套结果与列表过滤结果一致
+  feature: 用户 User
+  story: 关联查询
+  severity: critical
+  env: mock
+  params:
+    shape: raw
+    request: { method: GET, path: "/users/3/posts" }
+  expect:
+    status: 200
+    schema_item: post
+    count: { equals: 3 }
+    fields:
+      - { path: "[*].userId", equals: 3 }
+
+- id: U-R-004
+  title: 无文章用户-嵌套路由返回空数组
+  feature: 用户 User
+  story: 关联查询
+  severity: normal
+  env: mock
+  params:
+    shape: raw
+    request: { method: GET, path: "/users/6/posts" }
+  expect:
+    status: 200
+    count: { equals: 0 }
+
+- id: U-R-005
+  title: 用户名下待办-两个条件同时生效
+  feature: 用户 User
+  story: 关联查询
+  severity: normal
+  env: mock
+  params:
+    shape: raw
+    request: { method: GET, path: "/users/10/todos" }
+  expect:
+    status: 200
+    schema_item: todo
+    count: { equals: 2 }
+    fields:
+      - { path: "[*].userId", equals: 10 }
+      - { path: "[*].title", regex: "^todo-(10|20)$" }
+
+- id: U-R-006
+  title: 用户名下评论-只能看到自己文章的评论
+  feature: 用户 User
+  story: 关联查询
+  severity: normal
+  env: mock
+  description: user1 有 3 篇文章、每篇 2 条评论，因此应是 6 条且 postId 只落在 1/2/3。
+  params:
+    shape: raw
+    request: { method: GET, path: "/users/1/comments" }
+  expect:
+    status: 200
+    schema_item: comment
+    count: { equals: 6 }
+    fields:
+      - { path: "[*].postId", one_of: [1, 2, 3] }
+
+- id: U-N-001
+  title: 访问不存在的用户返回 404 且错误体结构统一
+  feature: 用户 User
+  story: 异常处理
+  severity: normal
+  env: mock
+  params:
+    shape: detail
+    target_id: 999999
+  expect:
+    status: 404
+    schema: error
+    error_contains: "users 999999 不存在"
+    no_leak: true

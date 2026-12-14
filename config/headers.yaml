@@ -1,0 +1,4 @@
+# 接口级公共请求头。鉴权信息一律从环境变量读取，不落库。
+headers:
+  User-Agent: api-test-framework/1.0
+  Accept: application/json

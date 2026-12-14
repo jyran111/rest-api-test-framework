@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/error.schema.json",
+  "title": "ErrorResponse",
+  "description": "错误响应契约：4xx/5xx 必须返回带 error 字段的 JSON，禁止把异常堆栈透出到响应体。",
+  "type": "object",
+  "required": ["error"],
+  "properties": {
+    "error": { "type": "string", "minLength": 1 },
+    "traceback": { "not": true },
+    "sql": { "not": true }
+  },
+  "additionalProperties": true
+}

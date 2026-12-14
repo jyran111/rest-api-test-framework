@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/user.schema.json",
+  "title": "User",
+  "type": "object",
+  "required": ["id", "name", "username", "email", "address", "phone", "website", "company"],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "username": { "type": "string", "minLength": 3, "maxLength": 20 },
+    "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+    "address": {
+      "type": "object",
+      "required": ["street", "city", "zipcode"],
+      "properties": {
+        "street": { "type": "string", "minLength": 1 },
+        "city": { "type": "string", "minLength": 1 },
+        "zipcode": { "type": "string", "minLength": 4 }
+      }
+    },
+    "phone": { "type": "string", "minLength": 1 },
+    "website": { "type": "string", "minLength": 1 },
+    "company": {
+      "type": "object",
+      "required": ["name", "catchPhrase", "bs"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "catchPhrase": { "type": "string" },
+        "bs": { "type": "string" }
+      }
+    }
+  }
+}

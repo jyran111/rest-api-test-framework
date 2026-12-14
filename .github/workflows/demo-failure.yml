@@ -1,0 +1,154 @@
+# 红灯演练：故意让 CI 红一次，验证"失败时能拿到什么"。
+#
+# 为什么要有这条流水线：门禁全绿太久会被忽略，真出事时才发现日志没留、
+# 附件没落、告警没人收。这里定期（或手动）制造一条注定失败的用例，
+# 顺便把同一套契约用例在 mock / online 两个环境跑一遍做对照。
+#
+# 检查三件事：
+#   1. JUnit 里有断言原文（Job Summary 的失败明细据此生成）
+#   2. allure-results 里有"失败前 60 行接口日志"附件（不用重跑就能定位）
+#   3. 报告能出、能下载（红灯时报告才是排查入口）
+#
+# 报告不发布 Pages，避免污染主线趋势图；下载工件 allure-report 本地打开即可。
+
+name: 失败留痕演示
+
+on:
+  workflow_dispatch:
+    inputs:
+      online_check:
+        description: "是否附带跑线上只读契约（关掉可完全离线演练）"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+  LOG_LEVEL: INFO
+
+jobs:
+  red-light:
+    name: 制造一次可控的失败
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      # ① 唯一的"预期红"：这条用例默认被 skip，只有加 --selftest-failure 才真正执行
+      - name: 跑故意失败的自检用例
+        shell: bash
+        continue-on-error: true
+        run: |
+          python -m pytest -q -m selfcheck --env mock --selftest-failure \
+            --alluredir=report/allure-results-demo-selftest \
+            --junitxml=report/junit-selftest.xml
+
+      # ② 对照腿：同一批只读契约在两个环境各跑一遍，看差异而不是看运气
+      - name: mock 与 online 契约对照
+        if: inputs.online_check
+        shell: bash
+        continue-on-error: true
+        run: |
+          python -m pytest -q tests/test_06_contract.py --env mock \
+            --alluredir=report/allure-results-demo-mock \
+            --junitxml=report/junit-mock.xml
+          python -m pytest -q tests/test_06_contract.py --env online \
+            --alluredir=report/allure-results-demo-online \
+            --junitxml=report/junit-online.xml
+
+      # ③ 取证链路的自动化验收：证据没落盘就说明框架的失败留痕坏了，这步要红
+      - name: 校验失败证据齐全
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s report/junit-selftest.xml
+          grep -q "这是一条故意制造的失败" report/junit-selftest.xml
+          echo "✓ JUnit 里有断言原文"
+
+          source=$(python - <<'PY'
+          import json, pathlib, sys
+
+          results = sorted(pathlib.Path("report/allure-results-demo-selftest").glob("*-result.json"))
+          if not results:
+              sys.exit("没有 Allure 结果文件，用例可能根本没跑起来")
+          attachments = json.loads(results[0].read_text(encoding="utf-8")).get("attachments", [])
+          hit = [item["source"] for item in attachments if "接口日志" in item["name"]]
+          if not hit:
+              sys.exit("失败留痕链路断了：结果里没有接口日志附件")
+          print(hit[0])
+          PY
+          )
+          log_file="report/allure-results-demo-selftest/$source"
+          test -s "$log_file"
+          echo "✓ Allure 结果挂了接口日志附件：$source"
+          grep -q "GET http" "$log_file" && echo "✓ 附件里能看到失败前的请求往返"
+
+      - name: 概览写入 Job Summary
+        if: always()
+        shell: bash
+        run: python scripts/junit_summary.py report/junit-*.xml --title "红灯演练概览"
+
+      - name: 上传 Allure 结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-demo-selftest
+          path: report/allure-results-demo-selftest
+
+      - name: 上传对照腿 Allure 结果
+        if: always() && inputs.online_check
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-demo-mock
+          path: report/allure-results-demo-mock
+          if-no-files-found: warn
+
+      - name: 上传线上腿 Allure 结果
+        if: always() && inputs.online_check
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-demo-online
+          path: report/allure-results-demo-online
+          if-no-files-found: warn
+
+      - name: 上传 JUnit 结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-demo
+          path: |
+            report/junit-selftest.xml
+            report/junit-mock.xml
+            report/junit-online.xml
+          if-no-files-found: warn
+
+      # 演练本身不阻塞谁，但要把"红灯长什么样"留在运行页上
+      - name: 提醒
+        if: failure()
+        run: echo "::notice::本次运行包含一条预期失败的自检用例，重点看 Job Summary 与 allure 结果工件是否齐全"
+
+  report:
+    name: 红灯报告
+    needs: red-light
+    if: always()
+    permissions:
+      contents: read
+    uses: ./.github/workflows/allure-report.yml
+    with:
+      title: 红灯演练报告
+      results_pattern: allure-results-demo-*
+      junit_pattern: junit-demo
+      environment_note: 演示运行：1 条故意失败的自检用例 + mock/online 只读契约对照
+      publish: false
