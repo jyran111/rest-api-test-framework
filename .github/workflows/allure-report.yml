@@ -141,7 +141,7 @@ jobs:
           sudo mkdir -p /opt/allure
           sudo tar -xzf /tmp/allure.tgz -C /opt/allure --strip-components=1
           echo "/opt/allure/bin" >> "$GITHUB_PATH"
-          allure --version
+          /opt/allure/bin/allure --version
 
       - name: 生成报告
         run: allure generate report/raw -o report/html --clean

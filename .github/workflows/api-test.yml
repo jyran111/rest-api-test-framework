@@ -44,6 +44,7 @@ permissions:
   contents: read
 
 env:
+  PYTHONUTF8: '1'
   PYTHONUNBUFFERED: "1"
   LOG_LEVEL: INFO
 
