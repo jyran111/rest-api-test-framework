@@ -1,2 +1,0 @@
-08:41:43 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8768/posts params=null json={}
-08:41:43 | INFO    | apitest.client | ← 422 http://127.0.0.1:8768/posts 3ms body={"error": "缺少必填字段 userId; 缺少必填字段 title; 缺少必填字段 body", "details": ["缺少必填字段 userId", "缺少必填字段 title", "缺少必填字段 body"]}

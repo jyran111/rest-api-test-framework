@@ -1,4 +1,0 @@
-<201 3ms POST http://127.0.0.1:8769/posts>
-响应头：{"date": "Mon, 14 Dec 2026 08:41:43 GMT", "server": "uvicorn", "content-length": "80", "content-type": "application/json", "x-request-id": "43abd815e58e"}
-重试记录：0 次
-响应体：{"id": 13, "userId": 8, "title": "user8 的新文章", "body": "验证跨用户写入"}

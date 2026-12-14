@@ -1,2 +1,0 @@
-08:42:01 | INFO    | apitest.client | → #1 PATCH http://127.0.0.1:8766/todos/2 params=null json={"title": "改名不改状态"}
-08:42:01 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/todos/2 2ms body={"id": 2, "userId": 2, "title": "改名不改状态", "completed": false}

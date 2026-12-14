@@ -1,0 +1,2 @@
+POST http://127.0.0.1:8768/__auth/login
+params=null json={"username": "admin", "password": "***"}

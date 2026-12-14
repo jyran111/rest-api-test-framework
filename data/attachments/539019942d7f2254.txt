@@ -1,2 +1,0 @@
-08:41:44 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8766/not-existing-endpoint params=null json=null
-08:41:44 | INFO    | apitest.client | ← 404 http://127.0.0.1:8766/not-existing-endpoint 2ms body={"error": "路由不存在：GET /not-existing-endpoint"}

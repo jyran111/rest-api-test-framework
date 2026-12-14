@@ -1,4 +1,0 @@
-<200 3ms POST http://127.0.0.1:8767/__auth/login>
-响应头：{"date": "Mon, 14 Dec 2026 08:41:43 GMT", "server": "uvicorn", "content-length": "142", "content-type": "application/json", "x-request-id": "48d3c8f431ac"}
-重试记录：0 次
-响应体：{"access_token": "***", "token_type": "Bearer", "expires_in": 3600, "user": {"username": "admin", "role": "admin", "userId": 0}}

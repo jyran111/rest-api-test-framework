@@ -1,4 +1,0 @@
-<404 4ms GET http://127.0.0.1:8767/users/99/todos>
-响应头：{"date": "Mon, 14 Dec 2026 08:41:43 GMT", "server": "uvicorn", "content-length": "30", "content-type": "application/json", "x-request-id": "aa39292ce71c"}
-重试记录：0 次
-响应体：{"error": "users 99 不存在"}

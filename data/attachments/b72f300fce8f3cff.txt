@@ -1,0 +1,2 @@
+19:09:22 | INFO    | apitest.client | → #1 PUT http://127.0.0.1:8766/comments params=null json={"any": "payload"}
+19:09:22 | INFO    | apitest.client | ← 405 http://127.0.0.1:8766/comments 4ms body={"error": "PUT 不被 /comments 支持"}

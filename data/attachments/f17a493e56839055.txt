@@ -1,2 +1,0 @@
-08:41:43 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8769/todos/1 params=null json=null
-08:41:43 | INFO    | apitest.client | ← 200 http://127.0.0.1:8769/todos/1 3ms body={"id": 1, "userId": 1, "title": "todo-01", "completed": false}

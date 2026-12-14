@@ -1,4 +1,0 @@
-<404 1ms DELETE http://127.0.0.1:8767/posts/999999>
-响应头：{"date": "Mon, 14 Dec 2026 08:42:00 GMT", "server": "uvicorn", "content-length": "34", "content-type": "application/json", "x-request-id": "f688dced9803"}
-重试记录：0 次
-响应体：{"error": "posts 999999 不存在"}

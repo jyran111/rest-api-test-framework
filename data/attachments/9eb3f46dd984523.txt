@@ -1,0 +1,4 @@
+<401 4ms GET http://127.0.0.1:8769/__auth/me>
+响应头：{"date": "Mon, 14 Dec 2026 19:09:21 GMT", "server": "uvicorn", "www-authenticate": "Bearer", "content-length": "40", "content-type": "application/json", "x-request-id": "7dd421f2aa51"}
+重试记录：0 次
+响应体：{"error": "未提供有效 Bearer Token"}

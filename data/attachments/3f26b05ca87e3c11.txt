@@ -1,2 +1,0 @@
-08:41:44 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8768/__auth/login params=null json={"username": "user01", "password": "***"}
-08:41:44 | INFO    | apitest.client | ← 401 http://127.0.0.1:8768/__auth/login 3ms body={"error": "用户名或密码错误"}

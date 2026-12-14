@@ -1,0 +1,4 @@
+19:09:22 | INFO    | apitest.client | → #1 PATCH http://127.0.0.1:8767/posts/4 params=null json={"title": "只改标题-p4"}
+19:09:22 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/posts/4 5ms body={"id": 4, "userId": 2, "title": "只改标题-p4", "body": "body-u2-p1"}
+19:09:22 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8767/posts/4 params=null json=null
+19:09:22 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/posts/4 3ms body={"id": 4, "userId": 2, "title": "只改标题-p4", "body": "body-u2-p1"}

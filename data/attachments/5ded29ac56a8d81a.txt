@@ -1,0 +1,4 @@
+<200 4ms GET http://127.0.0.1:8766/posts/3/comments>
+响应头：{"date": "Mon, 14 Dec 2026 19:09:21 GMT", "server": "uvicorn", "content-length": "189", "content-type": "application/json", "x-request-id": "5c5aef20bd3b"}
+重试记录：0 次
+响应体：[{"id": 5, "postId": 3, "name": "comment-p3-1", "email": "reader5@example.com", "body": "reply body 5"}, {"id": 6, "postId": 3, "name": "comment-p3-2", "email": "reader6@example.com", "body": "reply body 6"}]

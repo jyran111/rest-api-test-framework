@@ -1,2 +1,0 @@
-08:42:01 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8767/__auth/me params=null json=null
-08:42:01 | INFO    | apitest.client | ← 401 http://127.0.0.1:8767/__auth/me 1ms body={"error": "Token 无效或已注销"}

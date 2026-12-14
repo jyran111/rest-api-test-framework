@@ -1,4 +1,0 @@
-<404 3ms GET http://127.0.0.1:8766/posts/999/comments>
-响应头：{"date": "Mon, 14 Dec 2026 08:41:43 GMT", "server": "uvicorn", "content-length": "31", "content-type": "application/json", "x-request-id": "144b19b4e954"}
-重试记录：0 次
-响应体：{"error": "posts 999 不存在"}

@@ -1,0 +1,2 @@
+19:09:23 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8769/__mock/flaky params={"fails": 99} json=null
+19:09:23 | INFO    | apitest.client | ← 500 http://127.0.0.1:8769/__mock/flaky 609ms body={"error": "第 3 次调用被注入为 500"}
