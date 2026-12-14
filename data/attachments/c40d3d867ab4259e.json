@@ -1,0 +1,29 @@
+{
+  "用例号": "P-R-003",
+  "请求": {
+    "shape": "detail",
+    "target_id": 6
+  },
+  "期望": {
+    "status": 200,
+    "schema": "post",
+    "fields": [
+      {
+        "path": "id",
+        "equals": 6
+      },
+      {
+        "path": "userId",
+        "equals": 3
+      },
+      {
+        "path": "title",
+        "equals": "title-u3-p1"
+      },
+      {
+        "path": "body",
+        "equals": "body-u3-p1"
+      }
+    ]
+  }
+}

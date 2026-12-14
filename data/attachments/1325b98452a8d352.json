@@ -1,0 +1,16 @@
+{
+  "用例号": "U-R-004",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/users/6/posts"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "count": {
+      "equals": 0
+    }
+  }
+}

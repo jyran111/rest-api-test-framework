@@ -1,0 +1,13 @@
+{
+  "用例号": "U-N-001",
+  "请求": {
+    "shape": "detail",
+    "target_id": 999999
+  },
+  "期望": {
+    "status": 404,
+    "schema": "error",
+    "error_contains": "users 999999 不存在",
+    "no_leak": true
+  }
+}

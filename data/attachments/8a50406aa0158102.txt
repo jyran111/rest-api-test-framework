@@ -1,0 +1,4 @@
+<422 3ms POST http://127.0.0.1:8768/posts>
+响应头：{"date": "Mon, 14 Dec 2026 08:41:43 GMT", "server": "uvicorn", "content-length": "160", "content-type": "application/json", "x-request-id": "01ea8d3a2a93"}
+重试记录：0 次
+响应体：{"error": "userId 应为正整数，实际 0; userId=0 在 users 中不存在", "details": ["userId 应为正整数，实际 0", "userId=0 在 users 中不存在"]}

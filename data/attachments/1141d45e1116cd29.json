@@ -1,0 +1,17 @@
+{
+  "用例号": "N-V-001",
+  "请求": {
+    "shape": "create",
+    "resource": "posts",
+    "payload": {
+      "userId": 1,
+      "body": "没有标题的文章"
+    }
+  },
+  "期望": {
+    "status": 422,
+    "schema": "error",
+    "error_contains": "title",
+    "no_leak": true
+  }
+}

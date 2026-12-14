@@ -1,0 +1,24 @@
+{
+  "用例号": "AUTH-005",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/__auth/me",
+      "headers": {
+        "Authorization": "Bearer forged_invalid_token_000"
+      }
+    }
+  },
+  "期望": {
+    "status": 401,
+    "schema": "error",
+    "headers": {
+      "WWW-Authenticate": {
+        "contains": "invalid_token"
+      }
+    },
+    "error_contains": "无效",
+    "no_leak": true
+  }
+}

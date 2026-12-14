@@ -1,0 +1,16 @@
+{
+  "用例号": "N-V-005",
+  "请求": {
+    "shape": "create",
+    "resource": "posts",
+    "payload": {
+      "userId": 999,
+      "title": "幽灵作者",
+      "body": "该用户不存在"
+    }
+  },
+  "期望": {
+    "status": 422,
+    "error_contains": "users"
+  }
+}

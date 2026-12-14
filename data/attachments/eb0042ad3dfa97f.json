@@ -1,0 +1,15 @@
+{
+  "用例号": "N-M-003",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/not-existing-endpoint"
+    }
+  },
+  "期望": {
+    "status": 404,
+    "schema": "error",
+    "no_leak": true
+  }
+}

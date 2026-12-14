@@ -1,0 +1,15 @@
+{
+  "用例号": "N-M-004",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "DELETE",
+      "path": "/posts/999999"
+    }
+  },
+  "期望": {
+    "status": 404,
+    "schema": "error",
+    "error_contains": "999999"
+  }
+}

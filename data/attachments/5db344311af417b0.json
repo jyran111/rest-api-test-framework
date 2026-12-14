@@ -1,0 +1,32 @@
+{
+  "用例号": "A-001",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/posts/1"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema": "post",
+    "fields": [
+      {
+        "path": "id",
+        "equals": 1
+      },
+      {
+        "path": "userId",
+        "type": "int"
+      },
+      {
+        "path": "title",
+        "type": "str"
+      },
+      {
+        "path": "body",
+        "type": "str"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "用例号": "N-M-001",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "PUT",
+      "path": "/comments",
+      "json": {
+        "postId": 1,
+        "name": "x",
+        "email": "a@b.com",
+        "body": "y"
+      }
+    }
+  },
+  "期望": {
+    "status": 405,
+    "schema": "error",
+    "error_contains": "PUT"
+  }
+}

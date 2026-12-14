@@ -1,0 +1,35 @@
+{
+  "用例号": "P-W-003",
+  "请求": {
+    "shape": "replace",
+    "target_id": 5,
+    "payload": {
+      "userId": 3,
+      "title": "整体替换-p5",
+      "body": "PUT 之后这就是完整记录"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema": "post",
+    "fields": [
+      {
+        "path": "userId",
+        "equals": 3
+      },
+      {
+        "path": "title",
+        "equals": "整体替换-p5"
+      }
+    ],
+    "read_back": {
+      "path": "/posts/{id}",
+      "fields": [
+        {
+          "path": "body",
+          "equals": "PUT 之后这就是完整记录"
+        }
+      ]
+    }
+  }
+}

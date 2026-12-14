@@ -1,0 +1,22 @@
+{
+  "用例号": "P-R-004",
+  "请求": {
+    "shape": "list",
+    "query": {
+      "q": "title-u3"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema_item": "post",
+    "count": {
+      "equals": 3
+    },
+    "fields": [
+      {
+        "path": "[*].title",
+        "regex": "title-u3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "用例号": "N-V-002",
+  "请求": {
+    "shape": "create",
+    "resource": "posts",
+    "payload": {}
+  },
+  "期望": {
+    "status": 422,
+    "schema": "error",
+    "error_contains": [
+      "userId",
+      "title",
+      "body"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "用例号": "A-003",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/todos/1"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema": "todo",
+    "fields": [
+      {
+        "path": "completed",
+        "type": "bool"
+      }
+    ]
+  }
+}

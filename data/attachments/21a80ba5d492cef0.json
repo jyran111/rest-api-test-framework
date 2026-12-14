@@ -1,0 +1,14 @@
+{
+  "用例号": "N-M-002",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/posts/abc"
+    }
+  },
+  "期望": {
+    "status": 404,
+    "no_leak": true
+  }
+}

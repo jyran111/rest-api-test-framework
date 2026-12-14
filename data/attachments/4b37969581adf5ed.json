@@ -1,0 +1,34 @@
+{
+  "用例号": "P-W-005",
+  "请求": {
+    "shape": "create",
+    "payload": {
+      "userId": 8,
+      "title": "user8 的新文章",
+      "body": "验证跨用户写入"
+    }
+  },
+  "期望": {
+    "status": 201,
+    "schema": "post",
+    "fields": [
+      {
+        "path": "userId",
+        "equals": 8
+      }
+    ],
+    "read_back": {
+      "path": "/posts/{id}",
+      "fields": [
+        {
+          "path": "userId",
+          "equals": 8
+        },
+        {
+          "path": "title",
+          "equals": "user8 的新文章"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "用例号": "T-R-001",
+  "请求": {
+    "shape": "list",
+    "query": {
+      "userId": 2,
+      "completed": true
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema_item": "todo",
+    "count": {
+      "equals": 1
+    },
+    "fields": [
+      {
+        "path": "[0].title",
+        "equals": "todo-12"
+      },
+      {
+        "path": "[0].completed",
+        "equals": true
+      },
+      {
+        "path": "[*].userId",
+        "equals": 2
+      }
+    ]
+  }
+}

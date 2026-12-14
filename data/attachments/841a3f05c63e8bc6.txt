@@ -1,0 +1,4 @@
+<422 6ms POST http://127.0.0.1:8768/posts>
+响应头：{"date": "Mon, 14 Dec 2026 08:41:43 GMT", "server": "uvicorn", "content-length": "75", "content-type": "application/json", "x-request-id": "07d45a593ed0"}
+重试记录：0 次
+响应体：{"error": "缺少必填字段 title", "details": ["缺少必填字段 title"]}

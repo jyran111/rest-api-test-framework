@@ -1,0 +1,33 @@
+{
+  "用例号": "U-R-002",
+  "请求": {
+    "shape": "detail",
+    "target_id": 3
+  },
+  "期望": {
+    "status": 200,
+    "schema": "user",
+    "fields": [
+      {
+        "path": "username",
+        "equals": "user03"
+      },
+      {
+        "path": "address.city",
+        "equals": "上海"
+      },
+      {
+        "path": "address.street",
+        "regex": "user03"
+      },
+      {
+        "path": "company.name",
+        "equals": "user03 有限公司"
+      },
+      {
+        "path": "website",
+        "equals": "user03.example.com"
+      }
+    ]
+  }
+}

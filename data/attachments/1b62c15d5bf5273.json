@@ -1,0 +1,26 @@
+{
+  "用例号": "U-R-001",
+  "请求": {
+    "shape": "list",
+    "query": {}
+  },
+  "期望": {
+    "status": 200,
+    "schema_item": "user",
+    "count": {
+      "equals": 10,
+      "unique_by": "id",
+      "sorted_by": "id"
+    },
+    "fields": [
+      {
+        "path": "[*].email",
+        "regex": "@example\\.com$"
+      },
+      {
+        "path": "[*].username",
+        "regex": "^user\\d{2}$"
+      }
+    ]
+  }
+}

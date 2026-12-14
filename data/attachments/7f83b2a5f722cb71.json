@@ -1,0 +1,15 @@
+{
+  "用例号": "A-008",
+  "请求": {
+    "shape": "list",
+    "resource": "users",
+    "query": {}
+  },
+  "期望": {
+    "status": 200,
+    "schema_item": "user",
+    "count": {
+      "min": 1
+    }
+  }
+}

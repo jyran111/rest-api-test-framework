@@ -1,0 +1,20 @@
+{
+  "用例号": "AUTH-002",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "POST",
+      "path": "/__auth/login",
+      "json": {
+        "username": "user01",
+        "password": "wrong-password"
+      }
+    }
+  },
+  "期望": {
+    "status": 401,
+    "schema": "error",
+    "error_contains": "用户名或密码错误",
+    "no_leak": true
+  }
+}

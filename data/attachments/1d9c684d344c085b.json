@@ -1,0 +1,16 @@
+{
+  "用例号": "N-V-008",
+  "请求": {
+    "shape": "create",
+    "resource": "todos",
+    "payload": {
+      "userId": 1,
+      "title": "状态类型错误",
+      "completed": "true"
+    }
+  },
+  "期望": {
+    "status": 422,
+    "error_contains": "completed"
+  }
+}

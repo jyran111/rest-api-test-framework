@@ -1,0 +1,16 @@
+{
+  "用例号": "N-V-007",
+  "请求": {
+    "shape": "create",
+    "resource": "posts",
+    "payload": {
+      "userId": 1,
+      "title": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "body": "标题超出契约长度"
+    }
+  },
+  "期望": {
+    "status": 422,
+    "error_contains": "超长"
+  }
+}

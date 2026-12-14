@@ -1,0 +1,17 @@
+{
+  "用例号": "N-V-006",
+  "请求": {
+    "shape": "create",
+    "resource": "posts",
+    "payload": {
+      "userId": 1,
+      "title": "带野字段",
+      "body": "source 未定义",
+      "source": "web"
+    }
+  },
+  "期望": {
+    "status": 422,
+    "error_contains": "source"
+  }
+}

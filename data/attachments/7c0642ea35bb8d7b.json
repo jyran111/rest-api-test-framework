@@ -1,0 +1,39 @@
+{
+  "用例号": "AUTH-001",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "POST",
+      "path": "/__auth/login",
+      "json": {
+        "username": "user01",
+        "password": "user123"
+      }
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema": "auth_token",
+    "max_bytes": 2048,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": {
+        "regex": "^[0-9a-f]{12}$"
+      }
+    },
+    "fields": [
+      {
+        "path": "token_type",
+        "equals": "Bearer"
+      },
+      {
+        "path": "user.username",
+        "equals": "user01"
+      },
+      {
+        "path": "user.role",
+        "equals": "user"
+      }
+    ]
+  }
+}

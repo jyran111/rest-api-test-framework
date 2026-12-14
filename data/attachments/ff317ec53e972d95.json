@@ -1,0 +1,39 @@
+{
+  "用例号": "P-W-001",
+  "请求": {
+    "shape": "create",
+    "payload": {
+      "userId": 2,
+      "title": "框架自检文章",
+      "body": "由 P-W-001 创建，用于验证写入链路"
+    }
+  },
+  "期望": {
+    "status": 201,
+    "schema": "post",
+    "fields": [
+      {
+        "path": "id",
+        "type": "int"
+      },
+      {
+        "path": "userId",
+        "equals": 2
+      }
+    ],
+    "read_back": {
+      "path": "/posts/{id}",
+      "schema": "post",
+      "fields": [
+        {
+          "path": "title",
+          "equals": "框架自检文章"
+        },
+        {
+          "path": "body",
+          "equals": "由 P-W-001 创建，用于验证写入链路"
+        }
+      ]
+    }
+  }
+}

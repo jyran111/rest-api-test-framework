@@ -1,0 +1,27 @@
+{
+  "用例号": "U-R-006",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/users/1/comments"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema_item": "comment",
+    "count": {
+      "equals": 6
+    },
+    "fields": [
+      {
+        "path": "[*].postId",
+        "one_of": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  }
+}

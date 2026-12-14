@@ -1,0 +1,21 @@
+{
+  "用例号": "P-W-004",
+  "请求": {
+    "shape": "delete",
+    "target_id": 8
+  },
+  "期望": {
+    "status": 200,
+    "read_back": {
+      "path": "/posts/{id}",
+      "status": 404,
+      "schema": "error",
+      "fields": [
+        {
+          "path": "error",
+          "regex": "posts 8"
+        }
+      ]
+    }
+  }
+}

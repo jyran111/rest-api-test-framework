@@ -1,0 +1,28 @@
+{
+  "用例号": "A-002",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/users/1"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema": "user",
+    "fields": [
+      {
+        "path": "address.geo.lat",
+        "exists": true
+      },
+      {
+        "path": "company.catchPhrase",
+        "type": "str"
+      },
+      {
+        "path": "email",
+        "regex": "@"
+      }
+    ]
+  }
+}

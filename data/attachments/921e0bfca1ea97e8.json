@@ -1,0 +1,14 @@
+{
+  "用例号": "T-W-004",
+  "请求": {
+    "shape": "delete",
+    "target_id": 13
+  },
+  "期望": {
+    "status": 200,
+    "read_back": {
+      "path": "/todos/{id}",
+      "status": 404
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "用例号": "N-V-004",
+  "请求": {
+    "shape": "create",
+    "resource": "posts",
+    "payload": {
+      "userId": 0,
+      "title": "非法作者",
+      "body": "userId 必须为正整数"
+    }
+  },
+  "期望": {
+    "status": 422,
+    "error_contains": "正整数"
+  }
+}

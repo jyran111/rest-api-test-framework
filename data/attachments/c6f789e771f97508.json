@@ -1,0 +1,38 @@
+{
+  "用例号": "T-W-001",
+  "请求": {
+    "shape": "create",
+    "payload": {
+      "userId": 3,
+      "title": "验证默认完成态",
+      "completed": false
+    }
+  },
+  "期望": {
+    "status": 201,
+    "schema": "todo",
+    "fields": [
+      {
+        "path": "completed",
+        "type": "bool"
+      },
+      {
+        "path": "completed",
+        "equals": false
+      }
+    ],
+    "read_back": {
+      "path": "/todos/{id}",
+      "fields": [
+        {
+          "path": "completed",
+          "equals": false
+        },
+        {
+          "path": "title",
+          "equals": "验证默认完成态"
+        }
+      ]
+    }
+  }
+}

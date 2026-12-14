@@ -1,0 +1,2 @@
+DELETE http://127.0.0.1:8767/posts/999999
+params=null json=null

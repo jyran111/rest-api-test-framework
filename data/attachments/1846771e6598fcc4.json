@@ -1,0 +1,27 @@
+{
+  "用例号": "U-R-005",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/users/10/todos"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema_item": "todo",
+    "count": {
+      "equals": 2
+    },
+    "fields": [
+      {
+        "path": "[*].userId",
+        "equals": 10
+      },
+      {
+        "path": "[*].title",
+        "regex": "^todo-(10|20)$"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "用例号": "T-W-002",
+  "请求": {
+    "shape": "patch",
+    "target_id": 1,
+    "payload": {
+      "completed": true
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema": "todo",
+    "fields": [
+      {
+        "path": "completed",
+        "equals": true
+      },
+      {
+        "path": "title",
+        "equals": "todo-01"
+      }
+    ],
+    "read_back": {
+      "path": "/todos/{id}",
+      "fields": [
+        {
+          "path": "completed",
+          "equals": true
+        }
+      ]
+    }
+  }
+}

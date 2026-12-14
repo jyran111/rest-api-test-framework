@@ -1,0 +1,23 @@
+{
+  "用例号": "A-006",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/users/1/posts"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema_item": "post",
+    "count": {
+      "min": 1
+    },
+    "fields": [
+      {
+        "path": "[*].userId",
+        "equals": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "用例号": "AUTH-004",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/__auth/me"
+    }
+  },
+  "期望": {
+    "status": 401,
+    "schema": "error",
+    "headers": {
+      "WWW-Authenticate": "Bearer",
+      "Content-Type": "application/json"
+    },
+    "error_contains": "Bearer",
+    "no_leak": true
+  }
+}

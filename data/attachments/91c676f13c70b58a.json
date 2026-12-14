@@ -1,0 +1,22 @@
+{
+  "用例号": "T-R-002",
+  "请求": {
+    "shape": "list",
+    "query": {
+      "completed": true
+    }
+  },
+  "期望": {
+    "status": 200,
+    "count": {
+      "equals": 6,
+      "unique_by": "id"
+    },
+    "fields": [
+      {
+        "path": "[*].completed",
+        "equals": true
+      }
+    ]
+  }
+}

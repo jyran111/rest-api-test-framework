@@ -1,0 +1,4 @@
+<403 1ms GET http://127.0.0.1:8767/__auth/admin/audit>
+响应头：{"date": "Mon, 14 Dec 2026 08:42:00 GMT", "server": "uvicorn", "content-length": "69", "content-type": "application/json", "x-request-id": "376e87ec1bc9"}
+重试记录：0 次
+响应体：{"error": "权限不足：需要 admin 角色，当前角色为 user"}

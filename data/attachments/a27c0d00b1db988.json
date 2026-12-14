@@ -1,0 +1,27 @@
+{
+  "用例号": "T-W-003",
+  "请求": {
+    "shape": "patch",
+    "target_id": 2,
+    "payload": {
+      "title": "改名不改状态"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "fields": [
+      {
+        "path": "completed",
+        "equals": false
+      },
+      {
+        "path": "title",
+        "equals": "改名不改状态"
+      },
+      {
+        "path": "userId",
+        "equals": 2
+      }
+    ]
+  }
+}

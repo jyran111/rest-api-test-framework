@@ -1,0 +1,18 @@
+{
+  "用例号": "AUTH-006",
+  "请求": {
+    "shape": "raw",
+    "request": {
+      "method": "GET",
+      "path": "/__auth/admin/audit"
+    }
+  },
+  "期望": {
+    "status": 401,
+    "schema": "error",
+    "headers": {
+      "WWW-Authenticate": "Bearer"
+    },
+    "no_leak": true
+  }
+}

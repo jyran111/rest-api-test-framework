@@ -1,0 +1,45 @@
+{
+  "用例号": "P-W-002",
+  "请求": {
+    "shape": "patch",
+    "target_id": 4,
+    "payload": {
+      "title": "只改标题-p4"
+    }
+  },
+  "期望": {
+    "status": 200,
+    "schema": "post",
+    "fields": [
+      {
+        "path": "title",
+        "equals": "只改标题-p4"
+      },
+      {
+        "path": "body",
+        "equals": "body-u2-p1"
+      },
+      {
+        "path": "userId",
+        "equals": 2
+      },
+      {
+        "path": "id",
+        "equals": 4
+      }
+    ],
+    "read_back": {
+      "path": "/posts/{id}",
+      "fields": [
+        {
+          "path": "title",
+          "equals": "只改标题-p4"
+        },
+        {
+          "path": "body",
+          "equals": "body-u2-p1"
+        }
+      ]
+    }
+  }
+}
