@@ -1,0 +1,2 @@
+19:02:20 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8766/posts/999/comments params=null json=null
+19:02:20 | INFO    | apitest.client | ← 404 http://127.0.0.1:8766/posts/999/comments 2ms body={"error": "posts 999 不存在"}

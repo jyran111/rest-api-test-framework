@@ -1,4 +1,0 @@
-<200 117ms GET https://jsonplaceholder.typicode.com/posts/1>
-响应头：{"Date": "Mon, 14 Dec 2026 19:09:12 GMT", "Content-Type": "application/json; charset=utf-8", "Transfer-Encoding": "chunked", "Connection": "keep-alive", "access-control-allow-credentials": "true", "Cache-Control": "max-age=43200", "etag": "W/\"124-yiKdLzqO5gfBrJFrcdJ8Yq0LGnU\"", "expires": "-1", "pragma": "no-cache", "vary": "Origin, Accept-Encoding", "x-content-type-options": "nosniff", "x-powered-by": "Express"}
-重试记录：0 次
-响应体：{"userId": 1, "id": 1, "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit", "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"}

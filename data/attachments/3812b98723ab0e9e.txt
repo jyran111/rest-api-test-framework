@@ -1,0 +1,4 @@
+<200 3ms GET http://127.0.0.1:8767/posts/4>
+响应头：{"date": "Tue, 15 Dec 2026 19:02:06 GMT", "server": "uvicorn", "content-length": "65", "content-type": "application/json", "x-request-id": "0680ff5f93c2"}
+重试记录：0 次
+响应体：{"id": 4, "userId": 2, "title": "只改标题-p4", "body": "body-u2-p1"}

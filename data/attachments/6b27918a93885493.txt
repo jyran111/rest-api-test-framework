@@ -1,0 +1,4 @@
+<422 3ms POST http://127.0.0.1:8769/__auth/login>
+响应头：{"date": "Tue, 15 Dec 2026 19:02:06 GMT", "server": "uvicorn", "content-length": "107", "content-type": "application/json", "x-request-id": "b85495996101"}
+重试记录：0 次
+响应体：{"error": "缺少必填字段 username 或 password", "details": ["缺少必填字段 username 或 password"]}

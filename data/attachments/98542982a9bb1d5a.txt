@@ -1,0 +1,4 @@
+19:02:07 | INFO    | apitest.client | → #1 PUT http://127.0.0.1:8767/posts/5 params=null json={"userId": 3, "title": "整体替换-p5", "body": "PUT 之后这就是完整记录"}
+19:02:07 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/posts/5 3ms body={"userId": 3, "title": "整体替换-p5", "body": "PUT 之后这就是完整记录", "id": 5}
+19:02:07 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8767/posts/5 params=null json=null
+19:02:07 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/posts/5 2ms body={"userId": 3, "title": "整体替换-p5", "body": "PUT 之后这就是完整记录", "id": 5}

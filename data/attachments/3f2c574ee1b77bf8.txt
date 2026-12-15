@@ -1,2 +1,0 @@
-19:09:22 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8769/__mock/flaky params={"fails": 2} json=null
-19:09:23 | INFO    | apitest.client | ← 200 http://127.0.0.1:8769/__mock/flaky 611ms body={"status": "ok", "hits": 3}

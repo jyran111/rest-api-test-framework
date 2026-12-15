@@ -1,8 +1,0 @@
-19:09:22 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8768/todos params=null json={"userId": 4, "title": "买牛奶", "completed": false}
-19:09:22 | INFO    | apitest.client | ← 201 http://127.0.0.1:8768/todos 3ms body={"id": 21, "userId": 4, "title": "买牛奶", "completed": false}
-19:09:22 | INFO    | apitest.client | → #2 PATCH http://127.0.0.1:8768/todos/21 params=null json={"completed": true}
-19:09:22 | INFO    | apitest.client | ← 200 http://127.0.0.1:8768/todos/21 4ms body={"id": 21, "userId": 4, "title": "买牛奶", "completed": true}
-19:09:22 | INFO    | apitest.client | → #3 GET http://127.0.0.1:8768/todos/21 params=null json=null
-19:09:22 | INFO    | apitest.client | ← 200 http://127.0.0.1:8768/todos/21 3ms body={"id": 21, "userId": 4, "title": "买牛奶", "completed": true}
-19:09:22 | INFO    | apitest.client | → #4 DELETE http://127.0.0.1:8768/todos/21 params=null json=null
-19:09:22 | INFO    | apitest.client | ← 200 http://127.0.0.1:8768/todos/21 3ms body={}

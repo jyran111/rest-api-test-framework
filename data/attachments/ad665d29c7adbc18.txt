@@ -1,0 +1,4 @@
+<405 2ms PUT http://127.0.0.1:8768/comments>
+响应头：{"date": "Tue, 15 Dec 2026 19:02:06 GMT", "server": "uvicorn", "allow": "GET, POST", "content-length": "39", "content-type": "application/json", "x-request-id": "81bb0719cd08"}
+重试记录：0 次
+响应体：{"error": "PUT 不被 /comments 支持"}

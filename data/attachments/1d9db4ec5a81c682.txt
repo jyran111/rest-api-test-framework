@@ -1,0 +1,2 @@
+19:02:06 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8768/posts params={"q": "一定搜不到的关键字"} json=null
+19:02:06 | INFO    | apitest.client | ← 200 http://127.0.0.1:8768/posts 3ms body=[]
