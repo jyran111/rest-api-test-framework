@@ -1,4 +1,0 @@
-<201 3ms POST http://127.0.0.1:8766/posts>
-响应头：{"date": "Tue, 15 Dec 2026 19:02:19 GMT", "server": "uvicorn", "content-length": "89", "content-type": "application/json", "x-request-id": "e1f356368f66"}
-重试记录：0 次
-响应体：{"id": 13, "userId": 5, "title": "流程用例文章", "body": "创建后必须能原样读回"}

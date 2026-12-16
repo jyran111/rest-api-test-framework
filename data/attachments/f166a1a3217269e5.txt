@@ -1,2 +1,0 @@
-19:02:07 | INFO    | apitest.client | → #1 DELETE http://127.0.0.1:8768/posts/999999 params=null json=null
-19:02:07 | INFO    | apitest.client | ← 404 http://127.0.0.1:8768/posts/999999 2ms body={"error": "posts 999999 不存在"}

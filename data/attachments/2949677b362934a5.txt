@@ -1,0 +1,8 @@
+18:27:11 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8766/__auth/login params=null json={"username": "user01", "password": "***"}
+18:27:11 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/__auth/login 2ms body={"access_token": "***", "token_type": "Bearer", "expires_in": 3600, "user": {"username": "user01", "role": "user", "userId": 1}}
+18:27:11 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8766/__auth/me params=null json=null
+18:27:11 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/__auth/me 2ms body={"username": "user01", "role": "user", "userId": 1}
+18:27:11 | INFO    | apitest.client | → #3 POST http://127.0.0.1:8766/__auth/logout params=null json=null
+18:27:11 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/__auth/logout 2ms body={"status": "revoked"}
+18:27:11 | INFO    | apitest.client | → #4 GET http://127.0.0.1:8766/__auth/me params=null json=null
+18:27:11 | INFO    | apitest.client | ← 401 http://127.0.0.1:8766/__auth/me 2ms body={"error": "Token 无效或已注销"}

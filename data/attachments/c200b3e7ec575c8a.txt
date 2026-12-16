@@ -1,4 +1,0 @@
-<200 2ms GET http://127.0.0.1:8766/todos/21>
-响应头：{"date": "Tue, 15 Dec 2026 19:02:20 GMT", "server": "uvicorn", "content-length": "57", "content-type": "application/json", "x-request-id": "abfc9f50c8da"}
-重试记录：0 次
-响应体：{"id": 21, "userId": 4, "title": "买牛奶", "completed": true}

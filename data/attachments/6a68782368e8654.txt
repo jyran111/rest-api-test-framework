@@ -1,0 +1,2 @@
+18:27:10 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8767/todos params={"userId": 2, "completed": true} json=null
+18:27:10 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/todos 2ms body=[{"id": 12, "userId": 2, "title": "todo-12", "completed": true}]

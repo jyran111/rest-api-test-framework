@@ -1,0 +1,6 @@
+18:27:10 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8767/posts params=null json={"userId": 2, "title": "框架自检文章", "body": "由 P-W-001 创建，用于验证写入链路"}
+18:27:10 | INFO    | apitest.client | ← 201 http://127.0.0.1:8767/posts 2ms body={"id": 13, "userId": 2, "title": "框架自检文章", "body": "由 P-W-001 创建，用于验证写入链路"}
+18:27:10 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8767/posts/13 params=null json=null
+18:27:10 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/posts/13 2ms body={"id": 13, "userId": 2, "title": "框架自检文章", "body": "由 P-W-001 创建，用于验证写入链路"}
+18:27:11 | INFO    | apitest.client | → #3 DELETE http://127.0.0.1:8767/posts/13 params=null json=null
+18:27:11 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/posts/13 2ms body={}

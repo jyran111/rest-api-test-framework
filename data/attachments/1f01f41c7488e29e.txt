@@ -1,4 +1,0 @@
-<200 2ms GET http://127.0.0.1:8769/__auth/admin/audit>
-响应头：{"date": "Tue, 15 Dec 2026 19:02:06 GMT", "server": "uvicorn", "content-length": "143", "content-type": "application/json", "x-request-id": "b63a4d48f64b"}
-重试记录：0 次
-响应体：{"auditor": "admin", "role": "admin", "collections": ["comments", "posts", "todos", "users"], "counts": {"users": 10, "posts": 12, "comments": 24, "todos": 20}}

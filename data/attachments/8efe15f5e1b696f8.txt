@@ -1,2 +1,0 @@
-19:02:06 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8768/posts params=null json={"userId": "1", "title": "类型错误", "body": "userId 传了字符串"}
-19:02:06 | INFO    | apitest.client | ← 422 http://127.0.0.1:8768/posts 2ms body={"error": "userId 应为整数，实际 '1'", "details": ["userId 应为整数，实际 '1'"]}
