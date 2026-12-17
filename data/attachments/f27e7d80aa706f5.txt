@@ -1,0 +1,2 @@
+18:25:29 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8768/__auth/admin/audit params=null json=null
+18:25:29 | INFO    | apitest.client | ← 401 http://127.0.0.1:8768/__auth/admin/audit 2ms body={"error": "未提供有效 Bearer Token"}

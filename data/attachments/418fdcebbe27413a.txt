@@ -1,4 +1,0 @@
-<422 2ms POST http://127.0.0.1:8766/posts>
-响应头：{"date": "Wed, 16 Dec 2026 18:27:10 GMT", "server": "uvicorn", "content-length": "93", "content-type": "application/json", "x-request-id": "49024cb5cd1a"}
-重试记录：0 次
-响应体：{"error": "userId=999 在 users 中不存在", "details": ["userId=999 在 users 中不存在"]}

@@ -1,4 +1,0 @@
-<200 2ms GET http://127.0.0.1:8766/posts/6>
-响应头：{"date": "Wed, 16 Dec 2026 18:27:10 GMT", "server": "uvicorn", "content-length": "61", "content-type": "application/json", "x-request-id": "9ce43198f443"}
-重试记录：0 次
-响应体：{"id": 6, "userId": 3, "title": "title-u3-p1", "body": "body-u3-p1"}

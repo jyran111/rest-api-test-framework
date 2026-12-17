@@ -1,0 +1,4 @@
+<200 2ms GET http://127.0.0.1:8767/users/3>
+响应头：{"date": "Thu, 17 Dec 2026 18:25:43 GMT", "server": "uvicorn", "content-length": "354", "content-type": "application/json", "x-request-id": "59f26de86843"}
+重试记录：0 次
+响应体：{"id": 3, "name": "用户03", "username": "user03", "email": "user03@example.com", "phone": "1-77-003-2616-991", "website": "user03.example.com", "address": {"street": "user03 街 3 号", "city": "上海", "zipcode": "200003", "geo": {"lat": "31.0300", "lng": "121.0003"}}, "company": {"name": "user03 有限公司", "catchPhrase": "让接口测试更稳定", "bs": "empower user03"}}

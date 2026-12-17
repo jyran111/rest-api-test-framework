@@ -1,0 +1,4 @@
+18:25:43 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8766/__admin/health params=null json=null
+18:25:43 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/__admin/health 1ms body={"status": "ok"}
+18:25:43 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8766/__admin/state params=null json=null
+18:25:43 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/__admin/state 1ms body={"counts": {"users": 10, "posts": 12, "comments": 24, "todos": 20}, "next_id": {"users": 10, "posts": 12, "comments": 24, "todos": 20}, "flaky_hits": 0}

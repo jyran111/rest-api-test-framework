@@ -1,2 +1,0 @@
-18:27:10 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8767/posts/999999 params=null json=null
-18:27:10 | INFO    | apitest.client | ← 404 http://127.0.0.1:8767/posts/999999 2ms body={"error": "posts 999999 不存在"}
