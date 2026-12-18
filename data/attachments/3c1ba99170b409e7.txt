@@ -1,2 +1,0 @@
-18:25:28 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8766/posts/abc params=null json=null
-18:25:28 | INFO    | apitest.client | ← 404 http://127.0.0.1:8766/posts/abc 3ms body={"error": "路径参数非法：GET /posts/abc"}

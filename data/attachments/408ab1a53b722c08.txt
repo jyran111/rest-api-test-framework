@@ -1,2 +1,0 @@
-18:25:28 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8768/__auth/me params=null json=null
-18:25:28 | INFO    | apitest.client | ← 401 http://127.0.0.1:8768/__auth/me 2ms body={"error": "未提供有效 Bearer Token"}

@@ -1,0 +1,4 @@
+<404 3ms GET http://127.0.0.1:8766/todos/13>
+响应头：{"date": "Fri, 18 Dec 2026 18:27:30 GMT", "server": "uvicorn", "content-length": "30", "content-type": "application/json", "x-request-id": "6c2b5d42f645"}
+重试记录：0 次
+响应体：{"error": "todos 13 不存在"}

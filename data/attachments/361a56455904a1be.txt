@@ -1,0 +1,4 @@
+18:27:31 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8766/__auth/login params=null json={"username": "user01", "password": "***", "ttl_seconds": -1}
+18:27:31 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/__auth/login 4ms body={"access_token": "***", "token_type": "Bearer", "expires_in": 0, "user": {"username": "user01", "role": "user", "userId": 1}}
+18:27:31 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8766/__auth/me params=null json=null
+18:27:31 | INFO    | apitest.client | ← 401 http://127.0.0.1:8766/__auth/me 3ms body={"error": "Token 已过期，请重新登录"}

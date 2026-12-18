@@ -1,4 +1,0 @@
-<200 2ms PUT http://127.0.0.1:8766/posts/5>
-响应头：{"date": "Thu, 17 Dec 2026 18:25:43 GMT", "server": "uvicorn", "content-length": "86", "content-type": "application/json", "x-request-id": "4aa57eb8e778"}
-重试记录：0 次
-响应体：{"userId": 3, "title": "整体替换-p5", "body": "PUT 之后这就是完整记录", "id": 5}

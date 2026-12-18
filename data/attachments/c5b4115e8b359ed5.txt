@@ -1,0 +1,6 @@
+18:27:35 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8767/todos params=null json={"userId": 3, "title": "验证默认完成态", "completed": false}
+18:27:35 | INFO    | apitest.client | ← 201 http://127.0.0.1:8767/todos 2ms body={"id": 21, "userId": 3, "title": "验证默认完成态", "completed": false}
+18:27:35 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8767/todos/21 params=null json=null
+18:27:35 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/todos/21 2ms body={"id": 21, "userId": 3, "title": "验证默认完成态", "completed": false}
+18:27:35 | INFO    | apitest.client | → #3 DELETE http://127.0.0.1:8767/todos/21 params=null json=null
+18:27:35 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/todos/21 2ms body={}

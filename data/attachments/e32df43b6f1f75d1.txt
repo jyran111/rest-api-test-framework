@@ -1,2 +1,0 @@
-POST http://127.0.0.1:8767/posts
-params=null json={"userId": 1, "title": "残留数据-2", "body": "本用例故意不请求 fresh_data，也不自动回收"}

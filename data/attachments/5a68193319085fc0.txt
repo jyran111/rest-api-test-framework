@@ -1,2 +1,0 @@
-POST http://127.0.0.1:8767/posts
-params=null json={"userId": 999, "title": "幽灵作者", "body": "该用户不存在"}
