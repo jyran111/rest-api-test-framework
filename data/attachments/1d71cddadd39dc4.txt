@@ -1,0 +1,2 @@
+18:19:51 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8769/posts params=null json={}
+18:19:51 | INFO    | apitest.client | ← 422 http://127.0.0.1:8769/posts 5ms body={"error": "缺少必填字段 userId; 缺少必填字段 title; 缺少必填字段 body", "details": ["缺少必填字段 userId", "缺少必填字段 title", "缺少必填字段 body"]}

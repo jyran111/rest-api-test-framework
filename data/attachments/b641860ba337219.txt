@@ -1,4 +1,0 @@
-18:27:31 | INFO    | apitest.client | → #1 DELETE http://127.0.0.1:8768/posts/8 params=null json=null
-18:27:31 | INFO    | apitest.client | ← 200 http://127.0.0.1:8768/posts/8 3ms body={}
-18:27:31 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8768/posts/8 params=null json=null
-18:27:31 | INFO    | apitest.client | ← 404 http://127.0.0.1:8768/posts/8 3ms body={"error": "posts 8 不存在"}

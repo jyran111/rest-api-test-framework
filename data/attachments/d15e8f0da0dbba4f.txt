@@ -1,0 +1,4 @@
+<404 2ms GET http://127.0.0.1:8769/posts/9>
+响应头：{"date": "Sat, 19 Dec 2026 18:19:51 GMT", "server": "uvicorn", "content-length": "29", "content-type": "application/json", "x-request-id": "93f34e1c3fdc"}
+重试记录：0 次
+响应体：{"error": "posts 9 不存在"}

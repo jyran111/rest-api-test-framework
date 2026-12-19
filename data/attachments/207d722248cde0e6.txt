@@ -1,4 +1,0 @@
-<422 2ms POST http://127.0.0.1:8766/posts>
-响应头：{"date": "Fri, 18 Dec 2026 18:27:35 GMT", "server": "uvicorn", "content-length": "107", "content-type": "application/json", "x-request-id": "06f62fdbe6ad"}
-重试记录：0 次
-响应体：{"error": "未知字段 source（契约未定义）", "details": ["未知字段 source（契约未定义）"]}

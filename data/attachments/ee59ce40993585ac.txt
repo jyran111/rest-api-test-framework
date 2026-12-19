@@ -1,0 +1,2 @@
+18:20:00 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8766/__auth/login params=null json={"username": "user01"}
+18:20:00 | INFO    | apitest.client | ← 422 http://127.0.0.1:8766/__auth/login 2ms body={"error": "缺少必填字段 username 或 password", "details": ["缺少必填字段 username 或 password"]}

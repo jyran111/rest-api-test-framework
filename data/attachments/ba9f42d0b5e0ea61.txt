@@ -1,0 +1,4 @@
+<201 2ms POST http://127.0.0.1:8769/posts>
+响应头：{"date": "Sat, 19 Dec 2026 18:19:51 GMT", "server": "uvicorn", "content-length": "77", "content-type": "application/json", "x-request-id": "812685f1e624"}
+重试记录：0 次
+响应体：{"id": 15, "userId": 1, "title": "相对断言用例", "body": "默认合法正文"}
