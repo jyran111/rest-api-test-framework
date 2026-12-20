@@ -1,4 +1,0 @@
-<404 11ms GET https://jsonplaceholder.typicode.com/posts/999999>
-响应头：{"Date": "Sat, 19 Dec 2026 18:19:41 GMT", "Content-Type": "application/json; charset=utf-8", "Content-Length": "2", "Connection": "keep-alive", "access-control-allow-credentials": "true", "Cache-Control": "max-age=43200", "etag": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\"", "expires": "-1", "pragma": "no-cache", "vary": "Origin, Accept-Encoding", "x-content-type-options": "nosniff", "x-powered-by": "Express"}
-重试记录：0 次
-响应体：{}

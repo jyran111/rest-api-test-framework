@@ -1,0 +1,4 @@
+<200 3ms PATCH http://127.0.0.1:8768/todos/2>
+响应头：{"date": "Sun, 20 Dec 2026 18:35:38 GMT", "server": "uvicorn", "content-length": "66", "content-type": "application/json", "x-request-id": "da3b8475b16a"}
+重试记录：0 次
+响应体：{"id": 2, "userId": 2, "title": "改名不改状态", "completed": false}

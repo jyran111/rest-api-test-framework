@@ -1,0 +1,2 @@
+18:35:10 | INFO    | apitest.client | → #1 GET https://jsonplaceholder.typicode.com/todos/1 params=null json=null
+18:35:10 | INFO    | apitest.client | ← 200 https://jsonplaceholder.typicode.com/todos/1 8ms body={"userId": 1, "id": 1, "title": "delectus aut autem", "completed": false}

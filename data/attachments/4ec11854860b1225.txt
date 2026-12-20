@@ -1,0 +1,7 @@
+18:35:38 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8769/posts params=null json={"userId": 1, "title": "残留数据-1", "body": "本用例故意不请求 fresh_data，也不自动回收"}
+18:35:38 | INFO    | apitest.client | ← 201 http://127.0.0.1:8769/posts 2ms body={"id": 13, "userId": 1, "title": "残留数据-1", "body": "本用例故意不请求 fresh_data，也不自动回收"}
+18:35:38 | INFO    | apitest.client | → #2 POST http://127.0.0.1:8769/posts params=null json={"userId": 1, "title": "残留数据-2", "body": "本用例故意不请求 fresh_data，也不自动回收"}
+18:35:38 | INFO    | apitest.client | ← 201 http://127.0.0.1:8769/posts 2ms body={"id": 14, "userId": 1, "title": "残留数据-2", "body": "本用例故意不请求 fresh_data，也不自动回收"}
+18:35:38 | INFO    | apitest.client | → #3 GET http://127.0.0.1:8769/__admin/state params=null json=null
+18:35:38 | INFO    | apitest.client | ← 200 http://127.0.0.1:8769/__admin/state 2ms body={"counts": {"users": 10, "posts": 14, "comments": 24, "todos": 20}, "next_id": {"users": 10, "posts": 14, "comments": 24, "todos": 20}, "flaky_hits": 0}
+18:35:38 | WARNING | apitest.state  | 本用例声明了 no_autocleanup，2 条新建资源将保留：[('posts', 13), ('posts', 14)]

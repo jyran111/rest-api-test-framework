@@ -1,2 +1,0 @@
-PUT http://127.0.0.1:8768/comments
-params=null json={"any": "payload"}

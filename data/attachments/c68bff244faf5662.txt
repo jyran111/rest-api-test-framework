@@ -1,8 +1,0 @@
-18:19:51 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8769/posts params=null json={"userId": 5, "title": "流程用例文章", "body": "创建后必须能原样读回"}
-18:19:51 | INFO    | apitest.client | ← 201 http://127.0.0.1:8769/posts 2ms body={"id": 13, "userId": 5, "title": "流程用例文章", "body": "创建后必须能原样读回"}
-18:19:51 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8769/posts/13 params=null json=null
-18:19:51 | INFO    | apitest.client | ← 200 http://127.0.0.1:8769/posts/13 2ms body={"id": 13, "userId": 5, "title": "流程用例文章", "body": "创建后必须能原样读回"}
-18:19:51 | INFO    | apitest.client | → #3 GET http://127.0.0.1:8769/posts params={"userId": 5} json=null
-18:19:51 | INFO    | apitest.client | ← 200 http://127.0.0.1:8769/posts 2ms body=[{"id": 9, "userId": 5, "title": "title-u5-p1", "body": "body-u5-p1"}, {"id": 10, "userId": 5, "title": "title-u5-p2", "body": "body-u5-p2"}, {"id": 13, "userId": 5, "title": "流程用例文章", "body": "创建后必须能 …
-18:19:51 | INFO    | apitest.client | → #4 DELETE http://127.0.0.1:8769/posts/13 params=null json=null
-18:19:51 | INFO    | apitest.client | ← 200 http://127.0.0.1:8769/posts/13 2ms body={}

@@ -1,0 +1,2 @@
+POST http://127.0.0.1:8768/posts
+params=null json={"userId": 0, "title": "非法作者", "body": "userId 必须为正整数"}

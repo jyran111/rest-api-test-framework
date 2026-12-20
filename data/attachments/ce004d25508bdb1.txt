@@ -1,3 +1,0 @@
-18:19:51 | INFO    | apitest.mock   | Mock Server 就绪：http://127.0.0.1:8766（复用已有实例=False）
-18:19:51 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8766/todos params={"userId": 2, "completed": true} json=null
-18:19:51 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/todos 3ms body=[{"id": 12, "userId": 2, "title": "todo-12", "completed": true}]

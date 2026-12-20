@@ -1,0 +1,2 @@
+18:35:27 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8766/todos params=null json={"userId": 1, "title": "状态类型错误", "completed": "true"}
+18:35:27 | INFO    | apitest.client | ← 422 http://127.0.0.1:8766/todos 2ms body={"error": "completed 应为布尔值，实际类型 str", "details": ["completed 应为布尔值，实际类型 str"]}

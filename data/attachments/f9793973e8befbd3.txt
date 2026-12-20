@@ -1,0 +1,2 @@
+18:35:38 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8766/users/999999 params=null json=null
+18:35:38 | INFO    | apitest.client | ← 404 http://127.0.0.1:8766/users/999999 3ms body={"error": "users 999999 不存在"}
