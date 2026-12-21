@@ -1,4 +1,0 @@
-18:35:28 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8766/__auth/login params=null json={"username": "admin", "password": "***"}
-18:35:28 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/__auth/login 3ms body={"access_token": "***", "token_type": "Bearer", "expires_in": 3600, "user": {"username": "admin", "role": "admin", "userId": 0}}
-18:35:28 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8766/__auth/me params=null json=null
-18:35:28 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/__auth/me 2ms body={"username": "admin", "role": "admin", "userId": 0}

@@ -1,0 +1,2 @@
+18:28:02 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8768/posts params=null json={"userId": 1, "title": "带野字段", "body": "source 未定义", "source": "web"}
+18:28:02 | INFO    | apitest.client | ← 422 http://127.0.0.1:8768/posts 4ms body={"error": "未知字段 source（契约未定义）", "details": ["未知字段 source（契约未定义）"]}

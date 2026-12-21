@@ -1,2 +1,0 @@
-18:35:28 | INFO    | apitest.client | → #1 PUT http://127.0.0.1:8766/comments params=null json={"postId": 1, "name": "x", "email": "a@b.com", "body": "y"}
-18:35:28 | INFO    | apitest.client | ← 405 http://127.0.0.1:8766/comments 2ms body={"error": "PUT 不被 /comments 支持"}

@@ -1,0 +1,4 @@
+<201 4ms POST http://127.0.0.1:8768/posts>
+响应头：{"date": "Mon, 21 Dec 2026 18:28:03 GMT", "server": "uvicorn", "content-length": "83", "content-type": "application/json", "x-request-id": "c6642bdb9b81"}
+重试记录：0 次
+响应体：{"id": 13, "userId": 1, "title": "待回收文章", "body": "框架应登记这条资源"}

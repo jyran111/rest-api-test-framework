@@ -1,0 +1,4 @@
+<401 1ms GET http://127.0.0.1:8766/__auth/admin/audit>
+响应头：{"date": "Mon, 21 Dec 2026 18:28:07 GMT", "server": "uvicorn", "www-authenticate": "Bearer", "content-length": "40", "content-type": "application/json", "x-request-id": "d9993e46cb14"}
+重试记录：0 次
+响应体：{"error": "未提供有效 Bearer Token"}
