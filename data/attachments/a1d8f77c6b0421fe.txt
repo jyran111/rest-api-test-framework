@@ -1,4 +1,0 @@
-<200 4ms PATCH http://127.0.0.1:8767/todos/1>
-响应头：{"date": "Mon, 21 Dec 2026 18:28:02 GMT", "server": "uvicorn", "content-length": "54", "content-type": "application/json", "x-request-id": "458bb98e5110"}
-重试记录：0 次
-响应体：{"id": 1, "userId": 1, "title": "todo-01", "completed": true}

@@ -1,4 +1,0 @@
-<200 2ms DELETE http://127.0.0.1:8766/posts/8>
-响应头：{"date": "Mon, 21 Dec 2026 18:28:07 GMT", "server": "uvicorn", "content-length": "2", "content-type": "application/json", "x-request-id": "c510905f7790"}
-重试记录：0 次
-响应体：{}
