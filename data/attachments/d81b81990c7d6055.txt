@@ -1,6 +1,0 @@
-18:29:34 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8769/__auth/login params=null json={"username": "user01", "password": "***"}
-18:29:34 | INFO    | apitest.client | ← 200 http://127.0.0.1:8769/__auth/login 3ms body={"access_token": "***", "token_type": "Bearer", "expires_in": 3600, "user": {"username": "user01", "role": "user", "userId": 1}}
-18:29:34 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8769/__auth/me params=null json=null
-18:29:34 | INFO    | apitest.client | ← 200 http://127.0.0.1:8769/__auth/me 3ms body={"username": "user01", "role": "user", "userId": 1}
-18:29:34 | INFO    | apitest.client | → #3 GET http://127.0.0.1:8769/__auth/admin/audit params=null json=null
-18:29:34 | INFO    | apitest.client | ← 403 http://127.0.0.1:8769/__auth/admin/audit 2ms body={"error": "权限不足：需要 admin 角色，当前角色为 user"}

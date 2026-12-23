@@ -1,0 +1,4 @@
+<422 4ms POST http://127.0.0.1:8768/posts>
+响应头：{"date": "Wed, 23 Dec 2026 18:31:57 GMT", "server": "uvicorn", "content-length": "91", "content-type": "application/json", "x-request-id": "2e06df701aa1"}
+重试记录：0 次
+响应体：{"error": "userId 应为整数，实际 '1'", "details": ["userId 应为整数，实际 '1'"]}

@@ -1,0 +1,4 @@
+<404 2ms GET http://127.0.0.1:8766/users/999999>
+响应头：{"date": "Wed, 23 Dec 2026 18:37:54 GMT", "server": "uvicorn", "content-length": "34", "content-type": "application/json", "x-request-id": "6f142ee669e7"}
+重试记录：0 次
+响应体：{"error": "users 999999 不存在"}

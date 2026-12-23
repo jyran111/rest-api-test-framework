@@ -1,0 +1,4 @@
+<200 3ms GET http://127.0.0.1:8769/__auth/me>
+响应头：{"date": "Wed, 23 Dec 2026 18:31:58 GMT", "server": "uvicorn", "content-length": "46", "content-type": "application/json", "x-request-id": "a647e5893282"}
+重试记录：0 次
+响应体：{"username": "admin", "role": "admin", "userId": 0}

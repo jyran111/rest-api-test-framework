@@ -1,0 +1,3 @@
+18:37:54 | INFO    | apitest.mock   | Mock Server 就绪：http://127.0.0.1:8767（复用已有实例=False）
+18:37:54 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8767/posts/1 params=null json=null
+18:37:54 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/posts/1 2ms body={"id": 1, "userId": 1, "title": "title-u1-p1", "body": "body-u1-p1"}

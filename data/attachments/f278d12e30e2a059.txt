@@ -1,0 +1,2 @@
+PUT http://127.0.0.1:8767/comments
+params=null json={"postId": 1, "name": "x", "email": "a@b.com", "body": "y"}

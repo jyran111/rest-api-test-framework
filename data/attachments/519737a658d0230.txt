@@ -1,0 +1,4 @@
+<200 2ms PATCH http://127.0.0.1:8766/posts/4>
+响应头：{"date": "Wed, 23 Dec 2026 18:37:54 GMT", "server": "uvicorn", "content-length": "65", "content-type": "application/json", "x-request-id": "0fa04dc5adfa"}
+重试记录：0 次
+响应体：{"id": 4, "userId": 2, "title": "只改标题-p4", "body": "body-u2-p1"}
