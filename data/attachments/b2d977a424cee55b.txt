@@ -1,0 +1,3 @@
+18:27:07 | INFO    | apitest.mock   | Mock Server 就绪：http://127.0.0.1:8768（复用已有实例=False）
+18:27:07 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8768/posts params=null json={"userId": 1, "body": "没有标题的文章"}
+18:27:07 | INFO    | apitest.client | ← 422 http://127.0.0.1:8768/posts 5ms body={"error": "缺少必填字段 title", "details": ["缺少必填字段 title"]}

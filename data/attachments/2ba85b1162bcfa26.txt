@@ -1,2 +1,0 @@
-18:31:58 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8767/posts/6 params=null json=null
-18:31:58 | INFO    | apitest.client | ← 200 http://127.0.0.1:8767/posts/6 4ms body={"id": 6, "userId": 3, "title": "title-u3-p1", "body": "body-u3-p1"}

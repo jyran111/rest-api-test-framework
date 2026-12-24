@@ -1,0 +1,2 @@
+18:27:07 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8768/posts params=null json={"userId": 999, "title": "幽灵作者", "body": "该用户不存在"}
+18:27:07 | INFO    | apitest.client | ← 422 http://127.0.0.1:8768/posts 4ms body={"error": "userId=999 在 users 中不存在", "details": ["userId=999 在 users 中不存在"]}

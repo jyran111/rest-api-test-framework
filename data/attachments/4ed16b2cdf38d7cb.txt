@@ -1,4 +1,0 @@
-<200 1ms GET http://127.0.0.1:8767/__admin/state>
-响应头：{"date": "Wed, 23 Dec 2026 18:37:54 GMT", "server": "uvicorn", "content-length": "133", "content-type": "application/json", "x-request-id": "c468affa3de9"}
-重试记录：0 次
-响应体：{"counts": {"users": 10, "posts": 12, "comments": 24, "todos": 20}, "next_id": {"users": 10, "posts": 12, "comments": 24, "todos": 20}, "flaky_hits": 0}

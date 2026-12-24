@@ -1,0 +1,4 @@
+<200 4ms GET http://127.0.0.1:8768/todos>
+响应头：{"date": "Thu, 24 Dec 2026 18:27:07 GMT", "server": "uvicorn", "content-length": "334", "content-type": "application/json", "x-request-id": "a73b4f77755a"}
+重试记录：0 次
+响应体：[{"id": 3, "userId": 3, "title": "todo-03", "completed": true}, {"id": 6, "userId": 6, "title": "todo-06", "completed": true}, {"id": 9, "userId": 9, "title": "todo-09", "completed": true}, {"id": 12, "userId": 2, "title": "todo-12", "completed": true}, {"id": 15, "userId": 5, "title": "todo-15", "completed": true}, {"id": 18, "userId": 8, "title": "todo-18", "completed": true}]

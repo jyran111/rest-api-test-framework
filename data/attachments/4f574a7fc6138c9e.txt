@@ -1,6 +1,0 @@
-18:31:58 | INFO    | apitest.client | → #1 POST http://127.0.0.1:8766/posts params=null json={"userId": 8, "title": "user8 的新文章", "body": "验证跨用户写入"}
-18:31:58 | INFO    | apitest.client | ← 201 http://127.0.0.1:8766/posts 4ms body={"id": 13, "userId": 8, "title": "user8 的新文章", "body": "验证跨用户写入"}
-18:31:58 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8766/posts/13 params=null json=null
-18:31:58 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/posts/13 4ms body={"id": 13, "userId": 8, "title": "user8 的新文章", "body": "验证跨用户写入"}
-18:31:58 | INFO    | apitest.client | → #3 DELETE http://127.0.0.1:8766/posts/13 params=null json=null
-18:31:58 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/posts/13 3ms body={}

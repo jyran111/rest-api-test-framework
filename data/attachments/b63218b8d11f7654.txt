@@ -1,0 +1,2 @@
+POST http://127.0.0.1:8766/posts
+params=null json={"userId": 5, "title": "流程用例文章", "body": "创建后必须能原样读回"}

@@ -1,4 +1,0 @@
-<200 3ms POST http://127.0.0.1:8769/__auth/logout>
-响应头：{"date": "Wed, 23 Dec 2026 18:31:58 GMT", "server": "uvicorn", "content-length": "20", "content-type": "application/json", "x-request-id": "02b4c52868d1"}
-重试记录：0 次
-响应体：{"status": "revoked"}

@@ -1,0 +1,4 @@
+<422 2ms POST http://127.0.0.1:8767/todos>
+响应头：{"date": "Thu, 24 Dec 2026 18:27:20 GMT", "server": "uvicorn", "content-length": "115", "content-type": "application/json", "x-request-id": "5ec036be797d"}
+重试记录：0 次
+响应体：{"error": "completed 应为布尔值，实际类型 str", "details": ["completed 应为布尔值，实际类型 str"]}
