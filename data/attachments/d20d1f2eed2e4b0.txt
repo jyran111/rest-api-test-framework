@@ -1,0 +1,4 @@
+<200 3ms GET http://127.0.0.1:8768/users/10/todos>
+响应头：{"date": "Fri, 25 Dec 2026 18:28:30 GMT", "server": "uvicorn", "content-length": "117", "content-type": "application/json", "x-request-id": "17efdafad595"}
+重试记录：0 次
+响应体：[{"id": 10, "userId": 10, "title": "todo-10", "completed": false}, {"id": 20, "userId": 10, "title": "todo-20", "completed": false}]

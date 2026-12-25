@@ -1,0 +1,4 @@
+<401 1ms GET http://127.0.0.1:8766/__auth/me>
+响应头：{"date": "Fri, 25 Dec 2026 18:28:37 GMT", "server": "uvicorn", "www-authenticate": "Bearer error=\"invalid_token\"", "content-length": "36", "content-type": "application/json", "x-request-id": "8df481ed1982"}
+重试记录：0 次
+响应体：{"error": "Token 无效或已注销"}

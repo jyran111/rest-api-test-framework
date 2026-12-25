@@ -1,0 +1,4 @@
+18:28:30 | INFO    | apitest.client | → #1 DELETE http://127.0.0.1:8766/todos/13 params=null json=null
+18:28:30 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/todos/13 4ms body={}
+18:28:30 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8766/todos/13 params=null json=null
+18:28:30 | INFO    | apitest.client | ← 404 http://127.0.0.1:8766/todos/13 2ms body={"error": "todos 13 不存在"}

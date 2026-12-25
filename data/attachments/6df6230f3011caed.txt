@@ -1,8 +1,0 @@
-18:27:08 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8766/posts/9 params=null json=null
-18:27:08 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/posts/9 3ms body={"id": 9, "userId": 5, "title": "title-u5-p1", "body": "body-u5-p1"}
-18:27:08 | INFO    | apitest.client | → #2 PATCH http://127.0.0.1:8766/posts/9 params=null json={"title": "修订后的标题"}
-18:27:08 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/posts/9 3ms body={"id": 9, "userId": 5, "title": "修订后的标题", "body": "body-u5-p1"}
-18:27:08 | INFO    | apitest.client | → #3 DELETE http://127.0.0.1:8766/posts/9 params=null json=null
-18:27:08 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/posts/9 3ms body={}
-18:27:08 | INFO    | apitest.client | → #4 GET http://127.0.0.1:8766/posts/9 params=null json=null
-18:27:08 | INFO    | apitest.client | ← 404 http://127.0.0.1:8766/posts/9 2ms body={"error": "posts 9 不存在"}

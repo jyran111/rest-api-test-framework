@@ -1,4 +1,0 @@
-18:27:20 | INFO    | apitest.client | → #1 PATCH http://127.0.0.1:8766/todos/1 params=null json={"completed": true}
-18:27:20 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/todos/1 3ms body={"id": 1, "userId": 1, "title": "todo-01", "completed": true}
-18:27:20 | INFO    | apitest.client | → #2 GET http://127.0.0.1:8766/todos/1 params=null json=null
-18:27:20 | INFO    | apitest.client | ← 200 http://127.0.0.1:8766/todos/1 3ms body={"id": 1, "userId": 1, "title": "todo-01", "completed": true}

@@ -1,0 +1,4 @@
+<404 1ms GET http://127.0.0.1:8766/not-existing-endpoint>
+响应头：{"date": "Fri, 25 Dec 2026 18:28:37 GMT", "server": "uvicorn", "content-length": "56", "content-type": "application/json", "x-request-id": "95c02080d95a"}
+重试记录：0 次
+响应体：{"error": "路由不存在：GET /not-existing-endpoint"}
