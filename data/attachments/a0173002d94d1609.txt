@@ -1,0 +1,2 @@
+POST http://127.0.0.1:8769/posts
+params=null json={"userId": "1", "title": "类型错误", "body": "userId 传了字符串"}

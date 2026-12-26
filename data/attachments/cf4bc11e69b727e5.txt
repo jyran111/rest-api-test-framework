@@ -1,0 +1,2 @@
+POST http://127.0.0.1:8768/posts
+params=null json={"userId": 1, "title": "待回收文章", "body": "框架应登记这条资源"}
