@@ -1,3 +1,0 @@
-GET http://127.0.0.1:8769/__auth/me
-请求头：{"Authorization": "Bearer ***"}
-params=null json=null
