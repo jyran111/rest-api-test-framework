@@ -1,0 +1,2 @@
+PATCH http://127.0.0.1:8767/posts/9
+params=null json={"title": "修订后的标题"}
