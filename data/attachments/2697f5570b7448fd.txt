@@ -1,2 +1,0 @@
-PUT http://127.0.0.1:8766/posts/5
-params=null json={"userId": 3, "title": "整体替换-p5", "body": "PUT 之后这就是完整记录"}

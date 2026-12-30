@@ -1,2 +1,0 @@
-POST http://127.0.0.1:8767/posts
-params=null json={"userId": 1, "title": "相对断言用例", "body": "默认合法正文"}
