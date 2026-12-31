@@ -1,2 +1,0 @@
-DELETE http://127.0.0.1:8767/posts/1
-params=null json=null

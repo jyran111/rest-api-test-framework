@@ -1,0 +1,2 @@
+18:30:41 | INFO    | apitest.client | → #1 GET http://127.0.0.1:8769/posts params={"userId": 4} json=null
+18:30:41 | INFO    | apitest.client | ← 200 http://127.0.0.1:8769/posts 4ms body=[]
