@@ -1,0 +1,4 @@
+<200 2ms GET http://127.0.0.1:8767/todos/21>
+响应头：{"date": "Fri, 01 Jan 2027 18:24:44 GMT", "server": "uvicorn", "content-length": "70", "content-type": "application/json", "x-request-id": "a1924d4ebec4"}
+重试记录：0 次
+响应体：{"id": 21, "userId": 3, "title": "验证默认完成态", "completed": false}

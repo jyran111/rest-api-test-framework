@@ -1,0 +1,4 @@
+<404 2ms DELETE http://127.0.0.1:8766/todos/14>
+响应头：{"date": "Fri, 01 Jan 2027 18:24:46 GMT", "server": "uvicorn", "content-length": "30", "content-type": "application/json", "x-request-id": "3afb531d38e9"}
+重试记录：0 次
+响应体：{"error": "todos 14 不存在"}

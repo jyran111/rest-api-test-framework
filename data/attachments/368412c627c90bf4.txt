@@ -1,0 +1,4 @@
+<404 4ms GET http://127.0.0.1:8768/posts/abc>
+响应头：{"date": "Fri, 01 Jan 2027 18:24:32 GMT", "server": "uvicorn", "content-length": "47", "content-type": "application/json", "x-request-id": "45ed972665c2"}
+重试记录：0 次
+响应体：{"error": "路径参数非法：GET /posts/abc"}
